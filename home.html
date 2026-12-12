@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - Bank Sampah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style> body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; } </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- NAVBAR (Tombol di Atas) -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50 border-b-2 border-blue-600">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white text-xl">♻️</div>
+                <h1 class="text-2xl font-bold text-blue-800">Bank Sampah Kita</h1>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium text-slate-600">
+                <a href="#beranda" class="hover:text-blue-600 transition">Beranda</a>
+                <a href="#daftar-sampah" class="hover:text-blue-600 transition">Daftar Sampah</a>
+                <a href="#cara-daftar" class="hover:text-blue-600 transition">Cara Daftar</a>
+            </div>
+            <div>
+                <a href="login.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg font-semibold transition shadow-lg shadow-blue-500/30">
+                    Login / Daftar
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION BERANDA -->
+    <header id="beranda" class="bg-blue-50 py-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-5xl font-bold text-slate-900 mb-6">Ubah Sampah Jadi <span class="text-blue-600">Rupiah</span></h1>
+            <p class="text-lg text-slate-600 mb-8 max-w-2xl mx-auto">
+                Bank Sampah Kita adalah solusi cerdas untuk mengelola sampah rumah tangga Anda. Pilah sampah, setorkan ke kami, dan dapatkan saldo yang bisa dicairkan atau ditukar dengan kebutuhan pokok.
+            </p>
+            <a href="#cara-daftar" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-bold text-lg transition">Mulai Bergabung Sekarang</a>
+        </div>
+    </header>
+
+    <!-- SECTION DAFTAR SAMPAH -->
+    <section id="daftar-sampah" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800 mb-2">Daftar Sampah yang Diterima</h2>
+                <p class="text-slate-500">Berikut adalah jenis sampah beserta harga per kilogramnya.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 text-center hover:shadow-xl transition">
+                    <div class="w-24 h-24 mx-auto bg-blue-100 rounded-full flex items-center justify-center mb-4 text-5xl">🥤</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Botol Plastik PET</h3>
+                    <p class="text-slate-500 text-sm mb-4">Bersih, kering, dan tutup terpisah.</p>
+                    <div class="bg-blue-600 text-white font-bold py-2 rounded-lg">Rp 4.000 / Kg</div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 text-center hover:shadow-xl transition">
+                    <div class="w-24 h-24 mx-auto bg-amber-100 rounded-full flex items-center justify-center mb-4 text-5xl">📦</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Kardus / Karton</h3>
+                    <p class="text-slate-500 text-sm mb-4">Kering, dilipat rapi, tanpa selotip.</p>
+                    <div class="bg-blue-600 text-white font-bold py-2 rounded-lg">Rp 2.500 / Kg</div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 text-center hover:shadow-xl transition">
+                    <div class="w-24 h-24 mx-auto bg-slate-200 rounded-full flex items-center justify-center mb-4 text-5xl">🥫</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Kaleng Aluminium</h3>
+                    <p class="text-slate-500 text-sm mb-4">Kaleng minuman, bersih dan kering.</p>
+                    <div class="bg-blue-600 text-white font-bold py-2 rounded-lg">Rp 8.000 / Kg</div>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 text-center hover:shadow-xl transition">
+                    <div class="w-24 h-24 mx-auto bg-teal-100 rounded-full flex items-center justify-center mb-4 text-5xl">📄</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Kertas HVS</h3>
+                    <p class="text-slate-500 text-sm mb-4">Kertas putih bekas fotokopi.</p>
+                    <div class="bg-blue-600 text-white font-bold py-2 rounded-lg">Rp 1.500 / Kg</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION CARA DAFTAR -->
+    <section id="cara-daftar" class="py-20 bg-blue-50">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-slate-800 mb-10">Bagaimana Cara Mendaftar?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm">
+                    <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">1</div>
+                    <h3 class="font-bold text-lg mb-2">Klik Tombol Daftar</h3>
+                    <p class="text-slate-500 text-sm">Tekan tombol "Login / Daftar" di pojok kanan atas.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm">
+                    <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">2</div>
+                    <h3 class="font-bold text-lg mb-2">Isi Data Diri</h3>
+                    <p class="text-slate-500 text-sm">Lengkapi formulir pendaftaran dengan data yang valid.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm">
+                    <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">3</div>
+                    <h3 class="font-bold text-lg mb-2">Mulai Menabung</h3>
+                    <p class="text-slate-500 text-sm">Setorkan sampah Anda dan dapatkan saldo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center">
+        <p>&copy; 2024 Bank Sampah Kita. All rights reserved.</p>
+    </footer>
+</body>
+</html>
