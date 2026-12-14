@@ -11,46 +11,60 @@
         .hidden-page { display: none !important; }
         .page-content { animation: fadeIn 0.3s ease-in-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-        
-        .modal-overlay {
-            background-color: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(2px);
-        }
+        .modal-overlay { background-color: rgba(0, 0, 0, 0.5); backdrop-filter: blur(2px); }
     </style>
 </head>
 <body class="bg-slate-50 flex h-screen overflow-hidden text-slate-700 relative">
 
-    <!-- SIDEBAR (KIRI) -->
-    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col hidden md:flex shadow-sm z-20">
-        <div class="h-20 flex items-center px-6 border-b border-slate-100 bg-blue-600 text-white">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col hidden md:flex shadow-sm z-20 overflow-y-auto">
+        <div class="h-20 flex items-center px-6 border-b border-slate-100 bg-blue-600 text-white shrink-0">
             <div class="w-8 h-8 bg-white text-blue-600 rounded-full flex items-center justify-center mr-3 font-bold">♻️</div>
             <h2 class="text-xl font-bold tracking-wider">Petugas</h2>
         </div>
 
-        <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+        <nav class="flex-1 px-4 py-6 space-y-2">
             <a href="#" id="menu-dashboard" onclick="showPage('page-dashboard', 'Dashboard', this)" class="menu-link flex items-center gap-3 px-4 py-3 bg-blue-600 text-white rounded-xl font-medium transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
                 Dashboard
             </a>
-            <a href="#" onclick="showPage('page-nasabah', 'Data Nasabah', this)" class="menu-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-blue-50 hover:text-blue-600 rounded-xl font-medium transition">
+            <a href="#" id="menu-nasabah" onclick="showPage('page-nasabah', 'Data Nasabah', this)" class="menu-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-blue-50 hover:text-blue-600 rounded-xl font-medium transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                 Data Nasabah
             </a>
-            <a href="#" onclick="showPage('page-setoran', 'Riwayat Setoran Sampah', this)" class="menu-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-blue-50 hover:text-blue-600 rounded-xl font-medium transition">
+            <a href="#" id="menu-setoran" onclick="showPage('page-setoran', 'Riwayat Setoran Sampah', this)" class="menu-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-blue-50 hover:text-blue-600 rounded-xl font-medium transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path></svg>
                 Setoran Sampah
             </a>
-            <a href="#" onclick="showPage('page-sampah', 'Data Jenis Sampah', this)" class="menu-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-blue-50 hover:text-blue-600 rounded-xl font-medium transition">
+            <a href="#" id="menu-sampah" onclick="showPage('page-sampah', 'Data Jenis Sampah', this)" class="menu-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-blue-50 hover:text-blue-600 rounded-xl font-medium transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                 Data Sampah
             </a>
-            <a href="#" onclick="showPage('page-riwayat', 'Riwayat Transaksi', this)" class="menu-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-blue-50 hover:text-blue-600 rounded-xl font-medium transition">
+            <a href="#" id="menu-riwayat" onclick="showPage('page-riwayat', 'Riwayat Transaksi', this)" class="menu-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-blue-50 hover:text-blue-600 rounded-xl font-medium transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 Riwayat Transaksi
             </a>
+
+            <div class="pt-4 pb-2">
+                <p class="px-4 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Komunikasi & Laporan</p>
+                <a href="#" id="menu-pengajuan" onclick="showPage('page-pengajuan', 'Pengajuan Perubahan Data', this)" class="menu-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-blue-50 hover:text-blue-600 rounded-xl font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Pengajuan Nasabah
+                    <span id="badge-pengajuan" class="ml-auto bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full hidden">0</span>
+                </a>
+                <a href="#" id="menu-laporan" onclick="showPage('page-laporan', 'Laporan Masuk dari Nasabah', this)" class="menu-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-blue-50 hover:text-blue-600 rounded-xl font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    Laporan Bug/Komplain
+                    <span id="badge-laporan" class="ml-auto bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full hidden">0</span>
+                </a>
+                <a href="#" id="menu-notifikasi" onclick="showPage('page-notifikasi', 'Kirim Pemberitahuan', this)" class="menu-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-blue-50 hover:text-blue-600 rounded-xl font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                    Buat Pemberitahuan
+                </a>
+            </div>
         </nav>
 
-        <div class="p-4 border-t border-slate-100">
+        <div class="p-4 border-t border-slate-100 shrink-0">
             <button onclick="handleLogout()" class="w-full flex items-center justify-center gap-2 text-red-500 hover:bg-red-50 py-2 rounded-lg font-medium transition text-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
                 Logout
@@ -58,7 +72,7 @@
         </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
+    <!-- ==================== MAIN CONTENT ==================== -->
     <main class="flex-1 flex flex-col overflow-y-auto relative">
         <header class="bg-white h-20 flex items-center justify-between px-8 border-b border-slate-200 sticky top-0 z-10">
             <h1 class="text-2xl font-bold text-slate-800" id="header-title">Dashboard</h1>
@@ -79,7 +93,7 @@
                     </div>
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
                         <p class="text-slate-500 text-sm font-medium mb-1">Sampah Terkumpul</p>
-                        <p class="text-3xl font-bold text-slate-800" id="stat-sampah">0 <span class="text-base font-normal">Kg</span></p>
+                        <p class="text-3xl font-bold text-slate-800"><span id="stat-sampah">0</span> <span class="text-base font-normal">Kg</span></p>
                     </div>
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
                         <p class="text-slate-500 text-sm font-medium mb-1">Total Transaksi</p>
@@ -89,6 +103,13 @@
                         <p class="text-slate-500 text-sm font-medium mb-1">Total Saldo Nasabah</p>
                         <p class="text-3xl font-bold text-slate-800" id="stat-saldo">Rp 0</p>
                     </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-lg font-bold text-slate-800">Pengajuan Perubahan Terbaru</h2>
+                        <button onclick="showPage('page-pengajuan', 'Pengajuan Perubahan Data', document.getElementById('menu-pengajuan'))" class="text-sm text-blue-600 font-semibold hover:underline">Lihat Semua</button>
+                    </div>
+                    <div id="dashboard-pengajuan-list" class="text-sm text-slate-500">Belum ada pengajuan.</div>
                 </div>
             </div>
 
@@ -101,40 +122,40 @@
                         </div>
                         <div>
                             <h2 class="text-xl font-bold text-slate-800">Data Nasabah</h2>
-                            <p class="text-slate-500 text-sm">Kelola data pendaftaran nasabah Bank Sampah.</p>
+                            <p class="text-slate-500 text-sm">Kelola semua data pendaftaran nasabah Bank Sampah.</p>
                         </div>
                     </div>
-                    <button onclick="openModal('modal-nasabah', 'tambah')" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-medium transition flex items-center gap-2 shadow-lg shadow-blue-500/30">
+                    <button onclick="openModalNasabah('tambah')" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-medium transition flex items-center gap-2 shadow-lg shadow-blue-500/30">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                         Nasabah Baru
                     </button>
                 </div>
 
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-x-auto">
                     <div class="p-4 border-b border-slate-100 flex justify-end">
                         <div class="relative">
-                            <input type="text" id="search-nasabah" onkeyup="renderNasabah()" placeholder="Cari nasabah..." class="pl-10 pr-4 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none w-64">
+                            <input type="text" id="search-nasabah" onkeyup="renderNasabah()" placeholder="Cari nasabah (nama, email, kode, username)..." class="pl-10 pr-4 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none w-80">
                             <svg class="w-5 h-5 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                         </div>
                     </div>
-                    <table class="w-full text-left border-collapse">
+                    <table class="w-full text-left border-collapse min-w-max">
                         <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 text-sm">
-                                <th class="py-4 px-6 font-semibold">NO.</th>
-                                <th class="py-4 px-6 font-semibold">KODE NASABAH</th>
-                                <th class="py-4 px-6 font-semibold">NAMA & KONTAK</th>
-                                <th class="py-4 px-6 font-semibold">SALDO</th>
-                                <th class="py-4 px-6 font-semibold">TGL DAFTAR</th>
-                                <th class="py-4 px-6 font-semibold text-center">AKSI</th>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 text-xs uppercase">
+                                <th class="py-4 px-4 font-semibold">No.</th>
+                                <th class="py-4 px-4 font-semibold">Kode</th>
+                                <th class="py-4 px-4 font-semibold">Nama</th>
+                                <th class="py-4 px-4 font-semibold">Username</th>
+                                <th class="py-4 px-4 font-semibold">Password</th>
+                                <th class="py-4 px-4 font-semibold">Email</th>
+                                <th class="py-4 px-4 font-semibold">No. HP</th>
+                                <th class="py-4 px-4 font-semibold">Alamat</th>
+                                <th class="py-4 px-4 font-semibold">Saldo</th>
+                                <th class="py-4 px-4 font-semibold text-center">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="text-slate-700 text-sm" id="tabel-nasabah-body">
-                            <!-- Data akan dirender via JS -->
-                        </tbody>
+                        <tbody class="text-slate-700 text-xs" id="tabel-nasabah-body"></tbody>
                     </table>
-                    <div id="kosong-nasabah" class="p-8 text-center text-slate-500 hidden">
-                        <p>Belum ada data nasabah terdaftar.</p>
-                    </div>
+                    <div id="kosong-nasabah" class="p-8 text-center text-slate-500 hidden"><p>Belum ada data nasabah terdaftar.</p></div>
                 </div>
             </div>
 
@@ -150,12 +171,11 @@
                             <p class="text-slate-500 text-sm">Daftar transaksi penyetoran sampah.</p>
                         </div>
                     </div>
-                    <button onclick="openModal('modal-setoran', 'tambah')" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-medium transition flex items-center gap-2 shadow-lg shadow-blue-500/30">
+                    <button onclick="openModalSetoran()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-medium transition flex items-center gap-2 shadow-lg shadow-blue-500/30">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                         Input Setoran Baru
                     </button>
                 </div>
-
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                     <div class="p-4 border-b border-slate-100 flex justify-end">
                         <div class="relative">
@@ -172,16 +192,11 @@
                                 <th class="py-4 px-6 font-semibold">TOTAL BERAT</th>
                                 <th class="py-4 px-6 font-semibold">NOMINAL</th>
                                 <th class="py-4 px-6 font-semibold">TELLER</th>
-                                <th class="py-4 px-6 font-semibold text-center">AKSI</th>
                             </tr>
                         </thead>
-                        <tbody class="text-slate-700 text-sm" id="tabel-setoran-body">
-                            <!-- Data akan dirender via JS -->
-                        </tbody>
+                        <tbody class="text-slate-700 text-sm" id="tabel-setoran-body"></tbody>
                     </table>
-                    <div id="kosong-setoran" class="p-8 text-center text-slate-500 hidden">
-                        <p>Belum ada transaksi setoran.</p>
-                    </div>
+                    <div id="kosong-setoran" class="p-8 text-center text-slate-500 hidden"><p>Belum ada transaksi setoran.</p></div>
                 </div>
             </div>
 
@@ -197,12 +212,11 @@
                             <p class="text-slate-500 text-sm">Kelola master data jenis sampah dan harga.</p>
                         </div>
                     </div>
-                    <button onclick="openModal('modal-sampah', 'tambah')" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-medium transition flex items-center gap-2 shadow-lg shadow-blue-500/30">
+                    <button onclick="openModalSampah('tambah')" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-medium transition flex items-center gap-2 shadow-lg shadow-blue-500/30">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                         Tambah Baru
                     </button>
                 </div>
-
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                     <div class="p-4 border-b border-slate-100 flex justify-end">
                         <div class="relative">
@@ -214,7 +228,6 @@
                         <thead>
                             <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 text-sm">
                                 <th class="py-4 px-6 font-semibold">NO.</th>
-                                <th class="py-4 px-6 font-semibold">GAMBAR</th>
                                 <th class="py-4 px-6 font-semibold">KATEGORI</th>
                                 <th class="py-4 px-6 font-semibold">NAMA SAMPAH</th>
                                 <th class="py-4 px-6 font-semibold">HARGA / KG</th>
@@ -222,13 +235,9 @@
                                 <th class="py-4 px-6 font-semibold text-center">AKSI</th>
                             </tr>
                         </thead>
-                        <tbody class="text-slate-700 text-sm" id="tabel-sampah-body">
-                            <!-- Data akan dirender via JS -->
-                        </tbody>
+                        <tbody class="text-slate-700 text-sm" id="tabel-sampah-body"></tbody>
                     </table>
-                    <div id="kosong-sampah" class="p-8 text-center text-slate-500 hidden">
-                        <p>Belum ada data jenis sampah. Silakan tambah data.</p>
-                    </div>
+                    <div id="kosong-sampah" class="p-8 text-center text-slate-500 hidden"><p>Belum ada data jenis sampah. Silakan tambah data.</p></div>
                 </div>
             </div>
 
@@ -238,7 +247,6 @@
                     <h2 class="text-xl font-bold text-slate-800">Riwayat Transaksi Keseluruhan</h2>
                     <p class="text-slate-500 text-sm">Semua data mutasi saldo nasabah (Setoran & Penarikan).</p>
                 </div>
-
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                     <div class="p-4 border-b border-slate-100 flex justify-end">
                         <div class="relative">
@@ -256,13 +264,112 @@
                                 <th class="py-4 px-6 font-semibold text-right">NOMINAL</th>
                             </tr>
                         </thead>
-                        <tbody class="text-slate-700 text-sm" id="tabel-riwayat-body">
-                            <!-- Data akan dirender via JS -->
-                        </tbody>
+                        <tbody class="text-slate-700 text-sm" id="tabel-riwayat-body"></tbody>
                     </table>
-                    <div id="kosong-riwayat" class="p-8 text-center text-slate-500 hidden">
-                        <p>Belum ada riwayat transaksi.</p>
+                    <div id="kosong-riwayat" class="p-8 text-center text-slate-500 hidden"><p>Belum ada riwayat transaksi.</p></div>
+                </div>
+            </div>
+
+            <!-- ================= 6. PENGAJUAN NASABAH ================= -->
+            <div id="page-pengajuan" class="page-content hidden-page">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 mb-6">
+                    <h2 class="text-xl font-bold text-slate-800">Pengajuan Perubahan Data Nasabah</h2>
+                    <p class="text-slate-500 text-sm">Setujui atau tolak permintaan perubahan <b>Username, Email, Password, atau No HP</b> dari nasabah.</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-max">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 text-sm">
+                                <th class="py-4 px-6 font-semibold">TANGGAL</th>
+                                <th class="py-4 px-6 font-semibold">NASABAH</th>
+                                <th class="py-4 px-6 font-semibold">JENIS</th>
+                                <th class="py-4 px-6 font-semibold">DATA LAMA</th>
+                                <th class="py-4 px-6 font-semibold">DATA BARU</th>
+                                <th class="py-4 px-6 font-semibold">STATUS</th>
+                                <th class="py-4 px-6 font-semibold text-center">AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-700 text-sm" id="tabel-pengajuan-body"></tbody>
+                    </table>
+                    <div id="kosong-pengajuan" class="p-8 text-center text-slate-500 hidden"><p>Belum ada pengajuan perubahan data dari nasabah.</p></div>
+                </div>
+            </div>
+
+            <!-- ================= 7. LAPORAN MASUK ================= -->
+            <div id="page-laporan" class="page-content hidden-page">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 mb-6">
+                    <h2 class="text-xl font-bold text-slate-800">Laporan Bug / Komplain dari Nasabah</h2>
+                    <p class="text-slate-500 text-sm">Daftar masalah atau keluhan yang dilaporkan oleh nasabah melalui aplikasi.</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 text-sm">
+                                <th class="py-4 px-6 font-semibold">TANGGAL</th>
+                                <th class="py-4 px-6 font-semibold">NASABAH</th>
+                                <th class="py-4 px-6 font-semibold">SUBJEK</th>
+                                <th class="py-4 px-6 font-semibold">PESAN DETAIL</th>
+                                <th class="py-4 px-6 font-semibold text-center">STATUS & AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-700 text-sm" id="tabel-laporan-body"></tbody>
+                    </table>
+                    <div id="kosong-laporan" class="p-8 text-center text-slate-500 hidden"><p>Tidak ada laporan masuk.</p></div>
+                </div>
+            </div>
+
+            <!-- ================= 8. BUAT PEMBERITAHUAN ================= -->
+            <div id="page-notifikasi" class="page-content hidden-page">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 mb-6">
+                    <h2 class="text-xl font-bold text-slate-800">Kirim Pemberitahuan</h2>
+                    <p class="text-slate-500 text-sm">Kirim pesan penting ke seluruh nasabah atau ke nasabah tertentu.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 max-w-3xl mb-6">
+                    <form onsubmit="kirimPemberitahuan(event)">
+                        <div class="mb-4">
+                            <label class="block text-sm font-semibold mb-2">Target Penerima</label>
+                            <select id="notif-target" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" onchange="toggleNasabahTarget()">
+                                <option value="semua">Semua Nasabah</option>
+                                <option value="tertentu">Nasabah Tertentu</option>
+                            </select>
+                        </div>
+                        <div class="mb-4 hidden" id="field-nasabah-target">
+                            <label class="block text-sm font-semibold mb-2">Pilih Nasabah</label>
+                            <select id="notif-nasabah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none"></select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-semibold mb-2">Judul Pemberitahuan</label>
+                            <input type="text" id="notif-judul" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Contoh: Pemeliharaan Sistem" required>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold mb-2">Pesan</label>
+                            <textarea id="notif-pesan" rows="4" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Tulis pesan detail..." required></textarea>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-2.5 rounded-lg font-bold shadow-lg shadow-blue-500/30 transition">Kirim Pemberitahuan</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Riwayat Pemberitahuan Terkirim -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden max-w-3xl">
+                    <div class="p-6 border-b border-slate-100 bg-slate-50">
+                        <h3 class="text-lg font-bold text-slate-800">Riwayat Pemberitahuan Terkirim</h3>
                     </div>
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 text-xs uppercase">
+                                <th class="py-3 px-4 font-semibold">Tanggal</th>
+                                <th class="py-3 px-4 font-semibold">Target</th>
+                                <th class="py-3 px-4 font-semibold">Judul</th>
+                                <th class="py-3 px-4 font-semibold">Pesan</th>
+                                <th class="py-3 px-4 font-semibold text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-700 text-xs" id="tabel-notifikasi-body"></tbody>
+                    </table>
+                    <div id="kosong-notifikasi" class="p-6 text-center text-slate-500 text-sm hidden"><p>Belum ada pemberitahuan terkirim.</p></div>
                 </div>
             </div>
 
@@ -270,32 +377,47 @@
     </main>
 
     <!-- ======================================================== -->
-    <!-- MODAL POP-UP                                             -->
+    <!-- MODAL: NASABAH (Tambah/Edit) -->
     <!-- ======================================================== -->
-
-    <!-- 1. Modal Nasabah (Tambah) -->
     <div id="modal-nasabah" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay">
-        <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden transform transition-all">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden">
             <div class="bg-blue-600 px-6 py-4 flex justify-between items-center">
                 <h3 class="text-white font-bold text-lg" id="modal-nasabah-title">Tambah Nasabah Baru</h3>
                 <button onclick="closeModal('modal-nasabah')" class="text-white hover:text-gray-200"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
             </div>
-            <div class="p-6">
+            <div class="p-6 max-h-[80vh] overflow-y-auto">
                 <form onsubmit="simpanNasabah(event)">
+                    <input type="hidden" id="input-old-kode-nasabah">
+                    <div class="mb-4">
+                        <label class="block text-sm font-semibold mb-2">Kode Nasabah</label>
+                        <input type="text" id="input-kode-nasabah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 font-mono font-bold" required>
+                    </div>
                     <div class="mb-4">
                         <label class="block text-sm font-semibold mb-2">Nama Lengkap</label>
                         <input type="text" id="input-nama-nasabah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
                     </div>
-                    <div class="mb-4">
-                        <label class="block text-sm font-semibold mb-2">Username (Untuk Login)</label>
-                        <input type="text" id="input-username-nasabah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Username</label>
+                            <input type="text" id="input-username-nasabah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Password</label>
+                            <input type="text" id="input-pass-nasabah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                        </div>
                     </div>
-                    <div class="mb-4">
-                        <label class="block text-sm font-semibold mb-2">Password</label>
-                        <input type="text" id="input-pass-nasabah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Email</label>
+                            <input type="email" id="input-email-nasabah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Nomor HP</label>
+                            <input type="text" id="input-hp-nasabah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                        </div>
                     </div>
                     <div class="mb-6">
-                        <label class="block text-sm font-semibold mb-2">Alamat</label>
+                        <label class="block text-sm font-semibold mb-2">Alamat Lengkap</label>
                         <textarea rows="2" id="input-alamat-nasabah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" required></textarea>
                     </div>
                     <div class="flex justify-end gap-3">
@@ -307,184 +429,24 @@
         </div>
     </div>
 
-    <!-- 2. Modal Detail Nasabah -->
+    <!-- ======================================================== -->
+    <!-- MODAL: DETAIL NASABAH -->
+    <!-- ======================================================== -->
     <div id="modal-detail-nasabah" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay">
         <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
             <div class="bg-blue-600 px-6 py-4 flex justify-between items-center">
                 <h3 class="text-white font-bold text-lg">Detail Nasabah</h3>
                 <button onclick="closeModal('modal-detail-nasabah')" class="text-white hover:text-gray-200"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
             </div>
-            <div class="p-6">
-                <div class="flex flex-col items-center mb-6">
-                    <div class="w-20 h-20 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-3xl font-bold mb-3" id="detail-avatar">B</div>
-                    <h3 class="text-xl font-bold text-slate-800" id="detail-nama">Nama Nasabah</h3>
-                    <p class="text-slate-500 text-sm" id="detail-kode">BS-XXXX</p>
-                </div>
-                <div class="space-y-4 text-sm">
-                    <div class="flex justify-between border-b pb-2">
-                        <span class="text-slate-500">Username</span>
-                        <span class="font-semibold text-slate-800" id="detail-username">-</span>
-                    </div>
-                    <div class="flex justify-between border-b pb-2">
-                        <span class="text-slate-500">Alamat</span>
-                        <span class="font-semibold text-slate-800 text-right" id="detail-alamat">-</span>
-                    </div>
-                    <div class="flex justify-between border-b pb-2">
-                        <span class="text-slate-500">Tanggal Daftar</span>
-                        <span class="font-semibold text-slate-800" id="detail-tgl">-</span>
-                    </div>
-                    <div class="flex justify-between bg-blue-50 p-3 rounded-lg border border-blue-100">
-                        <span class="text-blue-800 font-bold">Total Saldo</span>
-                        <span class="font-bold text-blue-600" id="detail-saldo">Rp 0</span>
-                    </div>
-                </div>
-            </div>
+            <div class="p-6 space-y-3 text-sm" id="detail-nasabah-content"></div>
         </div>
     </div>
 
-    <!-- 3. Modal Setoran (Tambah) -->
-    <div id="modal-setoran" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay">
-        <div class="bg-white rounded-2xl shadow-xl w-full max-w-3xl overflow-hidden">
-            <div class="bg-blue-600 px-6 py-4 flex justify-between items-center">
-                <h3 class="text-white font-bold text-lg">Input Setoran Manual</h3>
-                <button onclick="closeModal('modal-setoran')" class="text-white hover:text-gray-200"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
-            </div>
-            <div class="p-6 max-h-[80vh] overflow-y-auto">
-                <form onsubmit="simpanSetoran(event)">
-                    <div class="mb-4">
-                        <label class="block text-sm font-semibold mb-2">Pilih Nasabah</label>
-                        <select id="setoran-nasabah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                            <option value="">-- Pilih Nasabah --</option>
-                        </select>
-                    </div>
-                    
-                    <hr class="my-4 border-slate-200">
-                    <div class="flex justify-between items-center mb-4">
-                        <h4 class="font-bold text-slate-700">Rincian Sampah</h4>
-                        <button type="button" onclick="tambahBarisSetoran()" class="text-sm font-semibold text-blue-600 bg-blue-50 hover:bg-blue-100 px-3 py-2 rounded-lg transition flex items-center gap-1">
-                            + Tambah Baris
-                        </button>
-                    </div>
-
-                    <div id="list-sampah-setoran" class="space-y-4 mb-6">
-                        <!-- Baris Pertama -->
-                        <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center baris-sampah">
-                            <div class="flex-1 w-full">
-                                <label class="block text-xs text-slate-500 mb-1">Jenis Sampah</label>
-                                <select class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none input-jenis" onchange="hitungTotalSetoran()">
-                                    <option value="0">-- Pilih Sampah --</option>
-                                </select>
-                            </div>
-                            <div class="w-full sm:w-32">
-                                <label class="block text-xs text-slate-500 mb-1">Berat (Kg)</label>
-                                <input type="number" min="0.1" step="0.1" placeholder="0.0" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none input-berat" oninput="hitungTotalSetoran()">
-                            </div>
-                            <div class="w-full sm:w-32">
-                                <label class="block text-xs text-slate-500 mb-1">Subtotal</label>
-                                <div class="font-bold text-slate-800 py-2.5 label-subtotal">Rp 0</div>
-                            </div>
-                            <div class="mt-5 sm:mt-0">
-                                <button type="button" class="text-red-500 hover:text-red-700 p-2 bg-red-50 rounded-lg transition btn-hapus" onclick="hapusBarisSetoran(this)">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-blue-50 border border-blue-200 px-6 py-3 rounded-xl mb-6 flex justify-between items-center">
-                        <span class="text-slate-600 font-medium">Total Keseluruhan:</span>
-                        <span class="text-2xl font-bold text-blue-600" id="total-keseluruhan-setoran">Rp 0</span>
-                    </div>
-
-                    <div class="flex justify-end gap-3">
-                        <button type="button" onclick="closeModal('modal-setoran')" class="px-5 py-2 rounded-lg font-medium text-slate-600 hover:bg-slate-100 transition">Batal</button>
-                        <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium shadow-lg shadow-blue-500/30 transition">Simpan Transaksi</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- 4. Modal Detail Setoran -->
-    <div id="modal-detail-setoran" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay">
-        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
-            <div class="bg-blue-600 px-6 py-4 flex justify-between items-center">
-                <h3 class="text-white font-bold text-lg">Detail Transaksi Setoran</h3>
-                <button onclick="closeModal('modal-detail-setoran')" class="text-white hover:text-gray-200"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
-            </div>
-            <div class="p-6">
-                <div class="text-center mb-6 border-b pb-4">
-                    <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-3 text-3xl">✓</div>
-                    <h3 class="text-lg font-bold text-slate-800">Setoran Berhasil</h3>
-                    <p class="text-sm text-slate-500" id="ds-waktu">-</p>
-                </div>
-                <div class="space-y-3 text-sm mb-6">
-                    <div class="flex justify-between">
-                        <span class="text-slate-500">ID Transaksi</span>
-                        <span class="font-semibold text-slate-800" id="ds-id">-</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-slate-500">Nasabah</span>
-                        <span class="font-semibold text-slate-800" id="ds-nasabah">-</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-slate-500">Teller</span>
-                        <span class="font-semibold text-slate-800" id="ds-teller">-</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-slate-500">Total Berat</span>
-                        <span class="font-semibold text-slate-800" id="ds-berat">-</span>
-                    </div>
-                </div>
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6">
-                    <p class="text-xs text-slate-500 font-semibold mb-2 uppercase">Rincian Sampah:</p>
-                    <ul class="text-sm text-slate-700 list-disc list-inside space-y-1" id="ds-rincian">
-                        <li>-</li>
-                    </ul>
-                </div>
-                <div class="flex justify-between items-center bg-blue-50 p-4 rounded-xl border border-blue-100">
-                    <span class="font-bold text-blue-900">Total Nominal</span>
-                    <span class="text-xl font-bold text-blue-600" id="ds-total">Rp 0</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 5. Modal Edit Setoran -->
-    <div id="modal-edit-setoran" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay">
-        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
-            <div class="bg-amber-500 px-6 py-4 flex justify-between items-center">
-                <h3 class="text-white font-bold text-lg">Edit Transaksi Setoran</h3>
-                <button onclick="closeModal('modal-edit-setoran')" class="text-white hover:text-gray-200"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
-            </div>
-            <div class="p-6">
-                <form onsubmit="simpanEditSetoran(event)">
-                    <input type="hidden" id="edit-id-setoran">
-                    <div class="mb-4">
-                        <label class="block text-sm font-semibold mb-2">Nama Nasabah</label>
-                        <input type="text" id="edit-nasabah" class="w-full border border-slate-300 rounded-lg p-2.5 bg-slate-100 text-slate-500" readonly>
-                    </div>
-                    <div class="mb-4">
-                        <label class="block text-sm font-semibold mb-2">Total Berat (Kg)</label>
-                        <input type="number" step="0.1" id="edit-berat" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-amber-500 focus:outline-none" required>
-                    </div>
-                    <div class="mb-6">
-                        <label class="block text-sm font-semibold mb-2">Total Nominal (Rp)</label>
-                        <input type="number" id="edit-nominal" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-amber-500 focus:outline-none" required>
-                        <p class="text-xs text-amber-600 mt-1">*Mengubah nominal akan menyesuaikan saldo nasabah secara otomatis.</p>
-                    </div>
-                    <div class="flex justify-end gap-3">
-                        <button type="button" onclick="closeModal('modal-edit-setoran')" class="px-5 py-2 rounded-lg font-medium text-slate-600 hover:bg-slate-100 transition">Batal</button>
-                        <button type="submit" class="px-5 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-lg font-medium shadow-lg shadow-amber-500/30 transition">Simpan Perubahan</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- 6. Modal Sampah (Tambah/Edit) -->
+    <!-- ======================================================== -->
+    <!-- MODAL: SAMPah (Tambah/Edit) -->
+    <!-- ======================================================== -->
     <div id="modal-sampah" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay">
-        <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
             <div class="bg-blue-600 px-6 py-4 flex justify-between items-center">
                 <h3 class="text-white font-bold text-lg" id="modal-sampah-title">Tambah Jenis Sampah</h3>
                 <button onclick="closeModal('modal-sampah')" class="text-white hover:text-gray-200"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
@@ -493,72 +455,109 @@
                 <form onsubmit="simpanSampah(event)">
                     <input type="hidden" id="input-id-sampah">
                     <div class="mb-4">
+                        <label class="block text-sm font-semibold mb-2">Kategori</label>
+                        <input type="text" id="input-kategori-sampah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Plastik, Kertas, Logam..." required>
+                    </div>
+                    <div class="mb-4">
                         <label class="block text-sm font-semibold mb-2">Nama Sampah</label>
                         <input type="text" id="input-nama-sampah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
                     </div>
                     <div class="mb-4">
-                        <label class="block text-sm font-semibold mb-2">Kategori</label>
-                        <select id="input-kategori-sampah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                            <option value="Kertas">Kertas</option>
-                            <option value="Plastik">Plastik</option>
-                            <option value="Logam">Logam</option>
-                            <option value="Lainnya">Lainnya</option>
-                        </select>
-                    </div>
-                    <div class="mb-4">
                         <label class="block text-sm font-semibold mb-2">Harga / Kg (Rp)</label>
-                        <input type="number" id="input-harga-sampah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                        <input type="number" id="input-harga-sampah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" required min="0">
                     </div>
                     <div class="mb-6">
                         <label class="block text-sm font-semibold mb-2">Keterangan</label>
-                        <input type="text" id="input-keterangan-sampah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <input type="text" id="input-keterangan-sampah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Opsional">
                     </div>
                     <div class="flex justify-end gap-3">
                         <button type="button" onclick="closeModal('modal-sampah')" class="px-5 py-2 rounded-lg font-medium text-slate-600 hover:bg-slate-100 transition">Batal</button>
-                        <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium shadow-lg shadow-blue-500/30 transition">Simpan Data</button>
+                        <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium shadow-lg shadow-blue-500/30 transition">Simpan</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
 
+    <!-- ======================================================== -->
+    <!-- MODAL: INPUT SETORAN -->
+    <!-- ======================================================== -->
+    <div id="modal-setoran" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+            <div class="bg-blue-600 px-6 py-4 flex justify-between items-center">
+                <h3 class="text-white font-bold text-lg">Input Setoran Baru</h3>
+                <button onclick="closeModal('modal-setoran')" class="text-white hover:text-gray-200"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            </div>
+            <div class="p-6">
+                <form onsubmit="prosesSetoranPetugas(event)">
+                    <div class="mb-4">
+                        <label class="block text-sm font-semibold mb-2">Pilih Nasabah</label>
+                        <select id="setor-nasabah" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" required></select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-semibold mb-2">Jenis Sampah</label>
+                        <select id="setor-jenis" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" required onchange="updateSetoranNominal()"></select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-semibold mb-2">Berat (Kg)</label>
+                        <input type="number" id="setor-berat" min="0.1" step="0.1" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" required oninput="updateSetoranNominal()">
+                    </div>
+                    <div class="mb-6 bg-blue-50 border border-blue-200 rounded-xl p-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-600 font-medium">Estimasi Nominal:</span>
+                            <span class="text-2xl font-bold text-blue-600" id="setor-nominal">Rp 0</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-3">
+                        <button type="button" onclick="closeModal('modal-setoran')" class="px-5 py-2 rounded-lg font-medium text-slate-600 hover:bg-slate-100 transition">Batal</button>
+                        <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium shadow-lg shadow-blue-500/30 transition">Proses Setoran</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT ==================== -->
     <script>
         // ==========================================
-        // STATE & INITIALIZATION (localStorage)
+        // INIT DATABASE
         // ==========================================
-        let dataNasabah = JSON.parse(localStorage.getItem('db_nasabah')) || [];
-        let dataSampah = JSON.parse(localStorage.getItem('db_sampah')) || [];
-        let dataSetoran = JSON.parse(localStorage.getItem('db_setoran')) || [];
-        
-        // Gabungkan semua riwayat dari semua nasabah untuk halaman Riwayat Transaksi Petugas
-        let allRiwayat = [];
-        dataNasabah.forEach(n => {
-            let riwayatNasabah = JSON.parse(localStorage.getItem(`riwayat_${n.kode}`)) || [];
-            // Tambahkan info nasabah ke setiap riwayat
-            riwayatNasabah = riwayatNasabah.map(r => ({...r, nasabahKode: n.kode, nasabahNama: n.nama}));
-            allRiwayat = allRiwayat.concat(riwayatNasabah);
-        });
-        // Urutkan berdasarkan waktu (terbaru di atas) - (Asumsi format waktu bisa di-sort, atau abaikan jika tidak)
-        // allRiwayat.sort((a,b) => new Date(b.waktu) - new Date(a.waktu));
-
-        function simpanKeStorage() {
-            localStorage.setItem('db_nasabah', JSON.stringify(dataNasabah));
-            localStorage.setItem('db_sampah', JSON.stringify(dataSampah));
-            localStorage.setItem('db_setoran', JSON.stringify(dataSetoran));
+        function initDB() {
+            if (!localStorage.getItem('db_nasabah')) localStorage.setItem('db_nasabah', JSON.stringify([]));
+            if (!localStorage.getItem('db_sampah')) {
+                localStorage.setItem('db_sampah', JSON.stringify([
+                    { id: '1', kategori: 'Plastik', nama: 'Botol Plastik PET', harga: 4000, keterangan: 'Bersih, tanpa label' },
+                    { id: '2', kategori: 'Plastik', nama: 'Gelas Plastik', harga: 3000, keterangan: 'Bersih' },
+                    { id: '3', kategori: 'Kertas', nama: 'Kardus', harga: 2500, keterangan: 'Kering' },
+                    { id: '4', kategori: 'Kertas', nama: 'Kertas HVS', harga: 2000, keterangan: 'Kering' },
+                    { id: '5', kategori: 'Logam', nama: 'Kaleng Aluminium', harga: 12000, keterangan: 'Bersih' },
+                    { id: '6', kategori: 'Logam', nama: 'Besi', harga: 5000, keterangan: 'Bersih' },
+                    { id: '7', kategori: 'Organik', nama: 'Sisa Makanan', harga: 1000, keterangan: 'Kompos' }
+                ]));
+            }
+            if (!localStorage.getItem('db_setoran')) localStorage.setItem('db_setoran', JSON.stringify([]));
+            if (!localStorage.getItem('db_pengajuan')) localStorage.setItem('db_pengajuan', JSON.stringify([]));
+            if (!localStorage.getItem('db_laporan')) localStorage.setItem('db_laporan', JSON.stringify([]));
+            if (!localStorage.getItem('db_pemberitahuan')) localStorage.setItem('db_pemberitahuan', JSON.stringify([]));
         }
+        initDB();
 
-        // --- FUNGSI BANTU ---
-        function formatRupiah(angka) { return 'Rp ' + angka.toLocaleString('id-ID'); }
+        // ==========================================
+        // UTILITIES
+        // ==========================================
+        function formatRupiah(angka) { return 'Rp ' + (angka || 0).toLocaleString('id-ID'); }
         function getWaktuSekarang() {
             const now = new Date();
             return now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
         }
+        function getDB(key) { return JSON.parse(localStorage.getItem(key)) || []; }
+        function setDB(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
 
         // ==========================================
-        // 1. NAVIGASI HALAMAN
+        // NAVIGASI HALAMAN
         // ==========================================
         function showPage(pageId, title, element) {
-            document.querySelectorAll('.page-content').forEach(page => page.classList.add('hidden-page'));
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden-page'));
             document.getElementById(pageId).classList.remove('hidden-page');
             document.getElementById('header-title').innerText = title;
 
@@ -566,624 +565,681 @@
                 link.classList.remove('bg-blue-600', 'text-white');
                 link.classList.add('text-slate-600', 'hover:bg-blue-50', 'hover:text-blue-600');
             });
-
             if (element) {
                 element.classList.remove('text-slate-600', 'hover:bg-blue-50', 'hover:text-blue-600');
                 element.classList.add('bg-blue-600', 'text-white');
             }
 
-            // Refresh data saat halaman dibuka
-            dataNasabah = JSON.parse(localStorage.getItem('db_nasabah')) || [];
-            dataSampah = JSON.parse(localStorage.getItem('db_sampah')) || [];
-            dataSetoran = JSON.parse(localStorage.getItem('db_setoran')) || [];
-            
-            // Rebuild allRiwayat
-            allRiwayat = [];
-            dataNasabah.forEach(n => {
-                let r = JSON.parse(localStorage.getItem(`riwayat_${n.kode}`)) || [];
-                r = r.map(item => ({...item, nasabahKode: n.kode, nasabahNama: n.nama}));
-                allRiwayat = allRiwayat.concat(r);
-            });
-
-            if(pageId === 'page-dashboard') renderDashboard();
-            if(pageId === 'page-nasabah') renderNasabah();
-            if(pageId === 'page-setoran') renderSetoran();
-            if(pageId === 'page-sampah') renderSampah();
-            if(pageId === 'page-riwayat') renderRiwayat();
+            // Render data saat halaman dibuka
+            if (pageId === 'page-dashboard') renderDashboard();
+            if (pageId === 'page-nasabah') renderNasabah();
+            if (pageId === 'page-setoran') renderSetoran();
+            if (pageId === 'page-sampah') renderSampah();
+            if (pageId === 'page-riwayat') renderRiwayat();
+            if (pageId === 'page-pengajuan') renderPengajuan();
+            if (pageId === 'page-laporan') renderLaporan();
+            if (pageId === 'page-notifikasi') { populateNotifNasabah(); renderPemberitahuan(); }
         }
 
         function handleLogout() {
+            if (!confirm('Yakin ingin logout?')) return;
             localStorage.removeItem('role');
+            localStorage.removeItem('loggedInNasabah');
             window.location.href = 'login.html';
         }
 
         // ==========================================
-        // 2. RENDER DATA KE TABEL
+        // MODAL CONTROL
+        // ==========================================
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            document.getElementById(id).classList.add('flex');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            document.getElementById(id).classList.remove('flex');
+        }
+
+        // ==========================================
+        // 1. DASHBOARD
         // ==========================================
         function renderDashboard() {
-            document.getElementById('stat-nasabah').innerText = dataNasabah.length;
-            
-            let totalBerat = dataSetoran.reduce((sum, item) => sum + (item.totalBerat || 0), 0);
-            document.getElementById('stat-sampah').innerHTML = `${totalBerat.toFixed(2)} <span class="text-base font-normal">Kg</span>`;
-            
-            document.getElementById('stat-transaksi').innerText = allRiwayat.length;
-            
-            let totalSaldo = dataNasabah.reduce((sum, item) => sum + (item.saldo || 0), 0);
+            const dbNasabah = getDB('db_nasabah');
+            const dbSetoran = getDB('db_setoran');
+            const dbPengajuan = getDB('db_pengajuan');
+            const dbLaporan = getDB('db_laporan');
+
+            const totalSaldo = dbNasabah.reduce((s, n) => s + (n.saldo || 0), 0);
+            const totalSampah = dbSetoran.reduce((s, x) => s + (x.totalBerat || 0), 0);
+
+            document.getElementById('stat-nasabah').innerText = dbNasabah.length;
+            document.getElementById('stat-sampah').innerText = totalSampah.toFixed(2);
+            document.getElementById('stat-transaksi').innerText = dbSetoran.length;
             document.getElementById('stat-saldo').innerText = formatRupiah(totalSaldo);
+
+            // Badge counts
+            const pendingPengajuan = dbPengajuan.filter(p => p.status === 'Menunggu').length;
+            const pendingLaporan = dbLaporan.filter(l => l.status === 'Menunggu' || !l.status).length;
+            const badgeP = document.getElementById('badge-pengajuan');
+            const badgeL = document.getElementById('badge-laporan');
+            if (pendingPengajuan > 0) { badgeP.innerText = pendingPengajuan; badgeP.classList.remove('hidden'); } else { badgeP.classList.add('hidden'); }
+            if (pendingLaporan > 0) { badgeL.innerText = pendingLaporan; badgeL.classList.remove('hidden'); } else { badgeL.classList.add('hidden'); }
+
+            // Recent pengajuan
+            const recent = dbPengajuan.filter(p => p.status === 'Menunggu').slice(-3).reverse();
+            const listEl = document.getElementById('dashboard-pengajuan-list');
+            if (recent.length === 0) {
+                listEl.innerHTML = '<p class="text-slate-500">Tidak ada pengajuan yang menunggu persetujuan.</p>';
+            } else {
+                listEl.innerHTML = recent.map(p => `
+                    <div class="flex justify-between items-center py-2 border-b border-slate-100 last:border-0">
+                        <div>
+                            <p class="font-semibold text-slate-800">${p.nasabahNama} <span class="text-xs text-slate-400">(${p.nasabahKode})</span></p>
+                            <p class="text-xs text-slate-500">Ganti <b>${p.jenis}</b> → ${p.dataBaru}</p>
+                        </div>
+                        <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded font-semibold">Menunggu</span>
+                    </div>
+                `).join('');
+            }
         }
 
+        // ==========================================
+        // 2. DATA NASABAH
+        // ==========================================
         function renderNasabah() {
+            const keyword = (document.getElementById('search-nasabah')?.value || '').toLowerCase();
+            let dbNasabah = getDB('db_nasabah');
+            if (keyword) {
+                dbNasabah = dbNasabah.filter(n =>
+                    (n.nama || '').toLowerCase().includes(keyword) ||
+                    (n.email || '').toLowerCase().includes(keyword) ||
+                    (n.kode || '').toLowerCase().includes(keyword) ||
+                    (n.username || '').toLowerCase().includes(keyword)
+                );
+            }
             const tbody = document.getElementById('tabel-nasabah-body');
             const kosong = document.getElementById('kosong-nasabah');
-            const keyword = document.getElementById('search-nasabah').value.toLowerCase();
-            
-            const filtered = dataNasabah.filter(n => n.nama.toLowerCase().includes(keyword) || n.kode.toLowerCase().includes(keyword));
-            
-            tbody.innerHTML = '';
-            if(filtered.length === 0) {
+            if (dbNasabah.length === 0) {
+                tbody.innerHTML = '';
                 kosong.classList.remove('hidden');
-            } else {
-                kosong.classList.add('hidden');
-                filtered.forEach((n, index) => {
-                    const tr = document.createElement('tr');
-                    tr.className = 'border-b border-slate-100 hover:bg-slate-50 transition';
-                    tr.innerHTML = `
-                        <td class="py-4 px-6">${index + 1}</td>
-                        <td class="py-4 px-6"><span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-md text-xs font-bold border border-blue-100">${n.kode}</span></td>
-                        <td class="py-4 px-6">
-                            <p class="font-bold text-slate-800">${n.nama}</p>
-                            <p class="text-xs text-slate-500">${n.username}</p>
-                        </td>
-                        <td class="py-4 px-6 font-bold text-blue-600">${formatRupiah(n.saldo || 0)}</td>
-                        <td class="py-4 px-6">${n.tglDaftar}</td>
-                        <td class="py-4 px-6 text-center space-x-2">
-                            <!-- Tombol Detail (Mata) - MUNCULKAN MODAL -->
-                            <button onclick="lihatDetailNasabah('${n.kode}')" class="text-blue-500 bg-blue-50 p-2 rounded-lg hover:bg-blue-100 transition" title="Lihat Detail">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                            </button>
-                            <button onclick="openModal('modal-nasabah', 'edit', '${n.kode}')" class="text-amber-500 bg-amber-50 p-2 rounded-lg hover:bg-amber-100 transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg></button>
-                            <button onclick="hapusData('nasabah', '${n.kode}', '${n.nama}')" class="text-red-500 bg-red-50 p-2 rounded-lg hover:bg-red-100 transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
-                        </td>
-                    `;
-                    tbody.appendChild(tr);
-                });
+                return;
             }
+            kosong.classList.add('hidden');
+            tbody.innerHTML = dbNasabah.map((n, i) => `
+                <tr class="border-b border-slate-100 hover:bg-slate-50">
+                    <td class="py-3 px-4">${i + 1}</td>
+                    <td class="py-3 px-4 font-mono font-semibold text-blue-700">${n.kode}</td>
+                    <td class="py-3 px-4 font-semibold">${n.nama}</td>
+                    <td class="py-3 px-4">${n.username || '-'}</td>
+                    <td class="py-3 px-4 font-mono">${n.password || '-'}</td>
+                    <td class="py-3 px-4">${n.email || '-'}</td>
+                    <td class="py-3 px-4">${n.hp || '-'}</td>
+                    <td class="py-3 px-4 max-w-[200px] truncate" title="${n.alamat || ''}">${n.alamat || '-'}</td>
+                    <td class="py-3 px-4 font-bold text-emerald-600">${formatRupiah(n.saldo)}</td>
+                    <td class="py-3 px-4 text-center whitespace-nowrap">
+                        <button onclick="lihatNasabah('${n.kode}')" class="text-blue-600 hover:text-blue-800 px-2 py-1 text-xs font-bold">Lihat</button>
+                        <button onclick="editNasabah('${n.kode}')" class="text-amber-600 hover:text-amber-800 px-2 py-1 text-xs font-bold">Edit</button>
+                        <button onclick="hapusNasabah('${n.kode}')" class="text-red-600 hover:text-red-800 px-2 py-1 text-xs font-bold">Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
         }
 
-        function renderSetoran() {
-            const tbody = document.getElementById('tabel-setoran-body');
-            const kosong = document.getElementById('kosong-setoran');
-            const keyword = document.getElementById('search-setoran').value.toLowerCase();
-            
-            const filtered = dataSetoran.filter(s => s.nasabahNama.toLowerCase().includes(keyword) || s.nasabahKode.toLowerCase().includes(keyword));
-            
-            tbody.innerHTML = '';
-            if(filtered.length === 0) {
-                kosong.classList.remove('hidden');
-            } else {
-                kosong.classList.add('hidden');
-                filtered.slice().reverse().forEach((s, index) => {
-                    const tr = document.createElement('tr');
-                    tr.className = 'border-b border-slate-100 hover:bg-slate-50 transition';
-                    tr.innerHTML = `
-                        <td class="py-4 px-6">${index + 1}</td>
-                        <td class="py-4 px-6">${s.waktu}</td>
-                        <td class="py-4 px-6">
-                            <p class="font-bold text-slate-800">${s.nasabahNama}</p>
-                            <p class="text-xs text-slate-500">${s.nasabahKode}</p>
-                        </td>
-                        <td class="py-4 px-6 font-medium">${s.totalBerat.toFixed(2)} Kg</td>
-                        <td class="py-4 px-6 font-bold text-blue-600">+ ${formatRupiah(s.totalNominal)}</td>
-                        <td class="py-4 px-6 text-slate-500">${s.teller}</td>
-                        <td class="py-4 px-6 text-center space-x-2">
-                            <!-- Tombol Detail Setoran - MUNCULKAN MODAL -->
-                            <button onclick="lihatDetailSetoran('${s.id}')" class="text-blue-600 bg-blue-50 px-3 py-1.5 rounded-lg hover:bg-blue-100 transition text-xs font-semibold border border-blue-100">Detail</button>
-                            <!-- Tombol Edit Setoran - MUNCULKAN MODAL -->
-                            <button onclick="bukaEditSetoran('${s.id}')" class="text-amber-500 bg-amber-50 p-2 rounded-lg hover:bg-amber-100 transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg></button>
-                            <button onclick="hapusSetoran('${s.id}')" class="text-red-500 bg-red-50 p-2 rounded-lg hover:bg-red-100 transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
-                        </td>
-                    `;
-                    tbody.appendChild(tr);
-                });
+        function openModalNasabah(mode, kode = null) {
+            const titleEl = document.getElementById('modal-nasabah-title');
+            const oldKodeEl = document.getElementById('input-old-kode-nasabah');
+            const kodeEl = document.getElementById('input-kode-nasabah');
+            document.querySelector('#modal-nasabah form').reset();
+            oldKodeEl.value = '';
+            if (mode === 'tambah') {
+                titleEl.innerText = 'Tambah Nasabah Baru';
+                const tahun = new Date().getFullYear();
+                const bulan = String(new Date().getMonth() + 1).padStart(2, '0');
+                const dbN = getDB('db_nasabah');
+                kodeEl.value = `BS-${tahun}${bulan}-${String(dbN.length + 1).padStart(4, '0')}`;
             }
+            openModal('modal-nasabah');
         }
 
-        function renderSampah() {
-            const tbody = document.getElementById('tabel-sampah-body');
-            const kosong = document.getElementById('kosong-sampah');
-            const keyword = document.getElementById('search-sampah').value.toLowerCase();
-            
-            const filtered = dataSampah.filter(s => s.nama.toLowerCase().includes(keyword) || s.kategori.toLowerCase().includes(keyword));
-            
-            tbody.innerHTML = '';
-            if(filtered.length === 0) {
-                kosong.classList.remove('hidden');
-            } else {
-                kosong.classList.add('hidden');
-                filtered.forEach((s, index) => {
-                    let emoji = '🗑️';
-                    if(s.kategori === 'Kertas') emoji = '📄';
-                    else if(s.kategori === 'Plastik') emoji = '🥤';
-                    else if(s.kategori === 'Logam') emoji = '🥫';
-
-                    const tr = document.createElement('tr');
-                    tr.className = 'border-b border-slate-100 hover:bg-slate-50 transition';
-                    tr.innerHTML = `
-                        <td class="py-4 px-6">${index + 1}</td>
-                        <td class="py-4 px-6"><div class="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center text-xl">${emoji}</div></td>
-                        <td class="py-4 px-6"><span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold border border-blue-100">${s.kategori}</span></td>
-                        <td class="py-4 px-6 font-bold text-slate-800">${s.nama}</td>
-                        <td class="py-4 px-6 font-bold text-blue-600">${formatRupiah(s.harga)}</td>
-                        <td class="py-4 px-6 text-slate-500">${s.keterangan || '-'}</td>
-                        <td class="py-4 px-6 text-center space-x-2">
-                            <button onclick="openModal('modal-sampah', 'edit', '${s.id}')" class="text-amber-500 bg-amber-50 p-2 rounded-lg hover:bg-amber-100 transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg></button>
-                            <button onclick="hapusData('sampah', '${s.id}', '${s.nama}')" class="text-red-500 bg-red-50 p-2 rounded-lg hover:bg-red-100 transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
-                        </td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-            }
+        function editNasabah(kode) {
+            const n = getDB('db_nasabah').find(x => x.kode === kode);
+            if (!n) return;
+            document.getElementById('modal-nasabah-title').innerText = 'Edit Data Nasabah';
+            document.getElementById('input-old-kode-nasabah').value = n.kode;
+            document.getElementById('input-kode-nasabah').value = n.kode;
+            document.getElementById('input-nama-nasabah').value = n.nama || '';
+            document.getElementById('input-username-nasabah').value = n.username || '';
+            document.getElementById('input-pass-nasabah').value = n.password || '';
+            document.getElementById('input-email-nasabah').value = n.email || '';
+            document.getElementById('input-hp-nasabah').value = n.hp || '';
+            document.getElementById('input-alamat-nasabah').value = n.alamat || '';
+            openModal('modal-nasabah');
         }
 
-        function renderRiwayat() {
-            const tbody = document.getElementById('tabel-riwayat-body');
-            const kosong = document.getElementById('kosong-riwayat');
-            const keyword = document.getElementById('search-riwayat').value.toLowerCase();
-            
-            const filtered = allRiwayat.filter(r => r.keterangan.toLowerCase().includes(keyword) || r.jenis.toLowerCase().includes(keyword) || r.nasabahNama.toLowerCase().includes(keyword));
-            
-            tbody.innerHTML = '';
-            if(filtered.length === 0) {
-                kosong.classList.remove('hidden');
-            } else {
-                kosong.classList.add('hidden');
-                // Urutkan berdasarkan string waktu (jika formatnya konsisten)
-                filtered.slice().reverse().forEach(r => {
-                    const badgeClass = r.isPemasukan ? 'text-blue-600 bg-blue-50 border-blue-100' : 'text-red-600 bg-red-50 border-red-100';
-                    const nominalClass = r.isPemasukan ? 'text-blue-600' : 'text-red-600';
-                    const nominalText = r.isPemasukan ? '+ ' + formatRupiah(r.nominal) : '- ' + formatRupiah(r.nominal);
-
-                    const tr = document.createElement('tr');
-                    tr.className = 'border-b border-slate-100 hover:bg-slate-50';
-                    tr.innerHTML = `
-                        <td class="py-4 px-6">${r.waktu}</td>
-                        <td class="py-4 px-6">
-                            <p class="font-bold text-slate-800">${r.nasabahNama || 'Nasabah'}</p>
-                            <p class="text-xs text-slate-500">${r.nasabahKode || '-'}</p>
-                        </td>
-                        <td class="py-4 px-6"><span class="${badgeClass} font-bold px-2 py-1 rounded border">${r.jenis}</span></td>
-                        <td class="py-4 px-6">${r.keterangan}</td>
-                        <td class="py-4 px-6 text-right font-bold ${nominalClass}">${nominalText}</td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-            }
-        }
-
-        // ==========================================
-        // 3. FUNGSI MODAL & CRUD
-        // ==========================================
-        
-        // --- MODAL CONTROL ---
-        function openModal(modalId, mode, id = '') {
-            const modal = document.getElementById(modalId);
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-
-            if (modalId === 'modal-nasabah') {
-                document.getElementById('modal-nasabah-title').innerText = mode === 'edit' ? 'Edit Data Nasabah' : 'Tambah Nasabah Baru';
-                if (mode === 'edit') {
-                    const n = dataNasabah.find(x => x.kode === id);
-                    if(n) {
-                        document.getElementById('input-nama-nasabah').value = n.nama;
-                        document.getElementById('input-username-nasabah').value = n.username;
-                        document.getElementById('input-pass-nasabah').value = n.password;
-                        document.getElementById('input-alamat-nasabah').value = n.alamat;
-                    }
-                } else {
-                    document.getElementById('input-nama-nasabah').value = '';
-                    document.getElementById('input-username-nasabah').value = '';
-                    document.getElementById('input-pass-nasabah').value = '';
-                    document.getElementById('input-alamat-nasabah').value = '';
-                }
-            } 
-            else if (modalId === 'modal-sampah') {
-                document.getElementById('modal-sampah-title').innerText = mode === 'edit' ? 'Edit Jenis Sampah' : 'Tambah Jenis Sampah';
-                if (mode === 'edit') {
-                    const s = dataSampah.find(x => x.id === id);
-                    if(s) {
-                        document.getElementById('input-id-sampah').value = s.id;
-                        document.getElementById('input-nama-sampah').value = s.nama;
-                        document.getElementById('input-kategori-sampah').value = s.kategori;
-                        document.getElementById('input-harga-sampah').value = s.harga;
-                        document.getElementById('input-keterangan-sampah').value = s.keterangan;
-                    }
-                } else {
-                    document.getElementById('input-id-sampah').value = '';
-                    document.getElementById('input-nama-sampah').value = '';
-                    document.getElementById('input-kategori-sampah').value = 'Kertas';
-                    document.getElementById('input-harga-sampah').value = '';
-                    document.getElementById('input-keterangan-sampah').value = '';
-                }
-            }
-            else if (modalId === 'modal-setoran') {
-                const selectNasabah = document.getElementById('setoran-nasabah');
-                selectNasabah.innerHTML = '<option value="">-- Pilih Nasabah --</option>' + 
-                    dataNasabah.map(n => `<option value="${n.kode}">${n.nama} (${n.kode})</option>`).join('');
-                
-                updateDropdownSampah();
-                resetFormSetoran();
-            }
-        }
-
-        function closeModal(modalId) {
-            const modal = document.getElementById(modalId);
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // --- LIHAT DETAIL NASABAH ---
-        function lihatDetailNasabah(kode) {
-            const n = dataNasabah.find(x => x.kode === kode);
-            if(!n) return;
-
-            document.getElementById('detail-avatar').innerText = n.nama.charAt(0).toUpperCase();
-            document.getElementById('detail-nama').innerText = n.nama;
-            document.getElementById('detail-kode').innerText = n.kode;
-            document.getElementById('detail-username').innerText = n.username || '-';
-            document.getElementById('detail-alamat').innerText = n.alamat || '-';
-            document.getElementById('detail-tgl').innerText = n.tglDaftar;
-            document.getElementById('detail-saldo').innerText = formatRupiah(n.saldo || 0);
-
-            const modal = document.getElementById('modal-detail-nasabah');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        // --- LIHAT DETAIL SETORAN ---
-        function lihatDetailSetoran(id) {
-            const s = dataSetoran.find(x => x.id === id);
-            if(!s) return;
-
-            // Ambil rincian sampah dari riwayat nasabah terkait
-            let rincian = '-';
-            let riwayatNasabah = JSON.parse(localStorage.getItem(`riwayat_${s.nasabahKode}`)) || [];
-            // Cari riwayat yang nominal dan waktunya cocok (pendekatan sederhana)
-            const matchedRiwayat = riwayatNasabah.find(r => r.jenis === 'Setoran' && r.nominal === s.totalNominal && r.waktu === s.waktu);
-            if(matchedRiwayat) {
-                // Pisahkan string rincian berdasarkan koma
-                const items = matchedRiwayat.keterangan.split(', ');
-                rincian = items.map(item => `<li>${item}</li>`).join('');
-            } else {
-                rincian = `<li>${s.totalBerat} Kg Sampah</li>`; // Fallback
-            }
-
-            document.getElementById('ds-id').innerText = s.id.substring(0,8).toUpperCase();
-            document.getElementById('ds-waktu').innerText = s.waktu;
-            document.getElementById('ds-nasabah').innerText = s.nasabahNama;
-            document.getElementById('ds-teller').innerText = s.teller;
-            document.getElementById('ds-berat').innerText = s.totalBerat.toFixed(2) + ' Kg';
-            document.getElementById('ds-total').innerText = formatRupiah(s.totalNominal);
-            document.getElementById('ds-rincian').innerHTML = rincian;
-
-            const modal = document.getElementById('modal-detail-setoran');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        // --- BUKA EDIT SETORAN ---
-        function bukaEditSetoran(id) {
-            const s = dataSetoran.find(x => x.id === id);
-            if(!s) return;
-
-            document.getElementById('edit-id-setoran').value = s.id;
-            document.getElementById('edit-nasabah').value = s.nasabahNama;
-            document.getElementById('edit-berat').value = s.totalBerat;
-            document.getElementById('edit-nominal').value = s.totalNominal;
-
-            const modal = document.getElementById('modal-edit-setoran');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        // --- SIMPAN DATA ---
         function simpanNasabah(event) {
             event.preventDefault();
-            const nama = document.getElementById('input-nama-nasabah').value;
-            const username = document.getElementById('input-username-nasabah').value;
-            const pass = document.getElementById('input-pass-nasabah').value;
-            const alamat = document.getElementById('input-alamat-nasabah').value;
-            
-            // Simulasi create (Tambah baru)
-            const newKode = `BS-${new Date().getFullYear()}${String(new Date().getMonth()+1).padStart(2,'0')}-${String(dataNasabah.length + 1).padStart(4,'0')}`;
-            
-            dataNasabah.push({
-                id: Date.now().toString(),
-                kode: newKode,
-                username: username,
-                password: pass,
-                nama: nama,
-                alamat: alamat,
-                saldo: 0,
-                tglDaftar: new Date().toLocaleDateString('id-ID', {day:'2-digit', month:'short', year:'numeric'})
-            });
-            simpanKeStorage();
-            renderNasabah();
-            alert('Data Nasabah Berhasil Disimpan!');
+            const oldKode = document.getElementById('input-old-kode-nasabah').value;
+            const kode = document.getElementById('input-kode-nasabah').value.trim();
+            const nama = document.getElementById('input-nama-nasabah').value.trim();
+            const username = document.getElementById('input-username-nasabah').value.trim();
+            const password = document.getElementById('input-pass-nasabah').value;
+            const email = document.getElementById('input-email-nasabah').value.trim();
+            const hp = document.getElementById('input-hp-nasabah').value.trim();
+            const alamat = document.getElementById('input-alamat-nasabah').value.trim();
+
+            let db = getDB('db_nasabah');
+
+            // Cek duplikat username/email
+            const dupUser = db.find(n => n.username === username && n.kode !== oldKode);
+            if (dupUser) { alert('Username sudah dipakai nasabah lain!'); return; }
+            const dupEmail = db.find(n => n.email === email && n.kode !== oldKode);
+            if (dupEmail) { alert('Email sudah dipakai nasabah lain!'); return; }
+
+            if (oldKode) {
+                // EDIT
+                const idx = db.findIndex(n => n.kode === oldKode);
+                if (idx === -1) { alert('Data nasabah tidak ditemukan'); return; }
+                db[idx].kode = kode;
+                db[idx].nama = nama;
+                db[idx].username = username;
+                db[idx].password = password;
+                db[idx].email = email;
+                db[idx].hp = hp;
+                db[idx].alamat = alamat;
+                // Jika kode berubah, pindahkan riwayat
+                if (kode !== oldKode) {
+                    const riwayat = localStorage.getItem(`riwayat_${oldKode}`);
+                    if (riwayat) {
+                        localStorage.setItem(`riwayat_${kode}`, riwayat);
+                        localStorage.removeItem(`riwayat_${oldKode}`);
+                    }
+                }
+            } else {
+                // TAMBAH
+                db.push({
+                    id: Date.now().toString(),
+                    kode, username, password, nama, email, hp, alamat,
+                    saldo: 0,
+                    tglDaftar: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+                });
+            }
+            setDB('db_nasabah', db);
+            alert('Data nasabah berhasil disimpan!');
             closeModal('modal-nasabah');
+            renderNasabah();
+            renderDashboard();
+        }
+
+        function lihatNasabah(kode) {
+            const n = getDB('db_nasabah').find(x => x.kode === kode);
+            if (!n) return;
+            document.getElementById('detail-nasabah-content').innerHTML = `
+                <div class="flex items-center gap-3 mb-4 pb-4 border-b">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-xl">${(n.nama || '?').charAt(0)}</div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-lg">${n.nama}</h4>
+                        <p class="text-xs text-slate-500 font-mono">${n.kode}</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2"><span class="text-slate-500">Username</span><span class="col-span-2 font-semibold">${n.username || '-'}</span></div>
+                <div class="grid grid-cols-3 gap-2"><span class="text-slate-500">Password</span><span class="col-span-2 font-mono">${n.password || '-'}</span></div>
+                <div class="grid grid-cols-3 gap-2"><span class="text-slate-500">Email</span><span class="col-span-2">${n.email || '-'}</span></div>
+                <div class="grid grid-cols-3 gap-2"><span class="text-slate-500">No. HP</span><span class="col-span-2">${n.hp || '-'}</span></div>
+                <div class="grid grid-cols-3 gap-2"><span class="text-slate-500">Alamat</span><span class="col-span-2">${n.alamat || '-'}</span></div>
+                <div class="grid grid-cols-3 gap-2"><span class="text-slate-500">Saldo</span><span class="col-span-2 font-bold text-emerald-600">${formatRupiah(n.saldo)}</span></div>
+                <div class="grid grid-cols-3 gap-2"><span class="text-slate-500">Tgl Daftar</span><span class="col-span-2">${n.tglDaftar || '-'}</span></div>
+            `;
+            openModal('modal-detail-nasabah');
+        }
+
+        function hapusNasabah(kode) {
+            if (!confirm(`Hapus nasabah ${kode}? Data riwayat juga akan dihapus.`)) return;
+            let db = getDB('db_nasabah').filter(n => n.kode !== kode);
+            setDB('db_nasabah', db);
+            localStorage.removeItem(`riwayat_${kode}`);
+            renderNasabah();
+            renderDashboard();
+        }
+
+        // ==========================================
+        // 3. SETORAN SAMPAH
+        // ==========================================
+        function renderSetoran() {
+            const keyword = (document.getElementById('search-setoran')?.value || '').toLowerCase();
+            let dbSetoran = getDB('db_setoran').slice().reverse();
+            if (keyword) {
+                dbSetoran = dbSetoran.filter(s =>
+                    (s.nasabahNama || '').toLowerCase().includes(keyword) ||
+                    (s.nasabahKode || '').toLowerCase().includes(keyword)
+                );
+            }
+            const tbody = document.getElementById('tabel-setoran-body');
+            const kosong = document.getElementById('kosong-setoran');
+            if (dbSetoran.length === 0) {
+                tbody.innerHTML = '';
+                kosong.classList.remove('hidden');
+                return;
+            }
+            kosong.classList.add('hidden');
+            tbody.innerHTML = dbSetoran.map((s, i) => `
+                <tr class="border-b border-slate-100 hover:bg-slate-50">
+                    <td class="py-3 px-6">${i + 1}</td>
+                    <td class="py-3 px-6 text-xs">${s.waktu}</td>
+                    <td class="py-3 px-6 font-semibold">${s.nasabahNama}<br><span class="text-xs text-slate-400 font-mono">${s.nasabahKode}</span></td>
+                    <td class="py-3 px-6">${(s.totalBerat || 0).toFixed(2)} Kg</td>
+                    <td class="py-3 px-6 font-bold text-emerald-600">${formatRupiah(s.totalNominal)}</td>
+                    <td class="py-3 px-6 text-xs">${s.teller}</td>
+                </tr>
+            `).join('');
+        }
+
+        function openModalSetoran() {
+            // Populate nasabah
+            const dbNasabah = getDB('db_nasabah');
+            document.getElementById('setor-nasabah').innerHTML = '<option value="">-- Pilih Nasabah --</option>' +
+                dbNasabah.map(n => `<option value="${n.kode}">${n.nama} (${n.kode})</option>`).join('');
+            // Populate sampah
+            const dbSampah = getDB('db_sampah');
+            document.getElementById('setor-jenis').innerHTML = '<option value="">-- Pilih Sampah --</option>' +
+                dbSampah.map(s => `<option value="${s.id}" data-harga="${s.harga}" data-nama="${s.nama}">${s.nama} (Rp ${s.harga.toLocaleString('id-ID')}/kg)</option>`).join('');
+            document.getElementById('setor-berat').value = '';
+            document.getElementById('setor-nominal').innerText = 'Rp 0';
+            openModal('modal-setoran');
+        }
+
+        function updateSetoranNominal() {
+            const sel = document.getElementById('setor-jenis');
+            const berat = parseFloat(document.getElementById('setor-berat').value) || 0;
+            let harga = 0;
+            if (sel.value) harga = parseFloat(sel.options[sel.selectedIndex].getAttribute('data-harga')) || 0;
+            document.getElementById('setor-nominal').innerText = formatRupiah(harga * berat);
+        }
+
+        function prosesSetoranPetugas(event) {
+            event.preventDefault();
+            const kode = document.getElementById('setor-nasabah').value;
+            const jenisId = document.getElementById('setor-jenis').value;
+            const berat = parseFloat(document.getElementById('setor-berat').value) || 0;
+
+            if (!kode || !jenisId || berat <= 0) { alert('Lengkapi data setoran terlebih dahulu!'); return; }
+
+            let dbNasabah = getDB('db_nasabah');
+            const idx = dbNasabah.findIndex(n => n.kode === kode);
+            if (idx === -1) { alert('Nasabah tidak ditemukan'); return; }
+
+            const sampah = getDB('db_sampah').find(s => s.id === jenisId);
+            if (!sampah) { alert('Jenis sampah tidak ditemukan'); return; }
+
+            const nominal = sampah.harga * berat;
+            const waktu = getWaktuSekarang();
+
+            // Update saldo nasabah
+            dbNasabah[idx].saldo = (dbNasabah[idx].saldo || 0) + nominal;
+            setDB('db_nasabah', dbNasabah);
+
+            // Update riwayat per nasabah
+            const rKey = `riwayat_${kode}`;
+            let riwayat = getDB(rKey);
+            riwayat.push({
+                waktu,
+                jenis: 'Setoran',
+                keterangan: `${sampah.nama} (${berat} Kg)`,
+                nominal,
+                isPemasukan: true
+            });
+            setDB(rKey, riwayat);
+
+            // Simpan ke db_setoran
+            let dbSetoran = getDB('db_setoran');
+            dbSetoran.push({
+                id: Date.now().toString(),
+                waktu,
+                nasabahKode: kode,
+                nasabahNama: dbNasabah[idx].nama,
+                totalBerat: berat,
+                totalNominal: nominal,
+                teller: 'Petugas Admin'
+            });
+            setDB('db_setoran', dbSetoran);
+
+            alert(`Setoran berhasil dicatat!\n${sampah.nama} ${berat} Kg = ${formatRupiah(nominal)}`);
+            closeModal('modal-setoran');
+            renderSetoran();
+            renderNasabah();
+            renderDashboard();
+        }
+
+        // ==========================================
+        // 4. DATA JENIS SAMPAH
+        // ==========================================
+        function renderSampah() {
+            const keyword = (document.getElementById('search-sampah')?.value || '').toLowerCase();
+            let db = getDB('db_sampah');
+            if (keyword) db = db.filter(s => (s.nama || '').toLowerCase().includes(keyword) || (s.kategori || '').toLowerCase().includes(keyword));
+            const tbody = document.getElementById('tabel-sampah-body');
+            const kosong = document.getElementById('kosong-sampah');
+            if (db.length === 0) { tbody.innerHTML = ''; kosong.classList.remove('hidden'); return; }
+            kosong.classList.add('hidden');
+            tbody.innerHTML = db.map((s, i) => `
+                <tr class="border-b border-slate-100 hover:bg-slate-50">
+                    <td class="py-3 px-6">${i + 1}</td>
+                    <td class="py-3 px-6">${s.kategori || '-'}</td>
+                    <td class="py-3 px-6 font-semibold">${s.nama}</td>
+                    <td class="py-3 px-6 font-bold text-emerald-600">${formatRupiah(s.harga)}</td>
+                    <td class="py-3 px-6 text-xs text-slate-500">${s.keterangan || '-'}</td>
+                    <td class="py-3 px-6 text-center whitespace-nowrap">
+                        <button onclick="editSampah('${s.id}')" class="text-amber-600 hover:text-amber-800 px-2 py-1 text-xs font-bold">Edit</button>
+                        <button onclick="hapusSampah('${s.id}')" class="text-red-600 hover:text-red-800 px-2 py-1 text-xs font-bold">Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openModalSampah(mode, id = null) {
+            document.querySelector('#modal-sampah form').reset();
+            document.getElementById('input-id-sampah').value = '';
+            document.getElementById('modal-sampah-title').innerText = mode === 'tambah' ? 'Tambah Jenis Sampah' : 'Edit Jenis Sampah';
+            openModal('modal-sampah');
+        }
+
+        function editSampah(id) {
+            const s = getDB('db_sampah').find(x => x.id === id);
+            if (!s) return;
+            document.getElementById('modal-sampah-title').innerText = 'Edit Jenis Sampah';
+            document.getElementById('input-id-sampah').value = s.id;
+            document.getElementById('input-kategori-sampah').value = s.kategori || '';
+            document.getElementById('input-nama-sampah').value = s.nama;
+            document.getElementById('input-harga-sampah').value = s.harga;
+            document.getElementById('input-keterangan-sampah').value = s.keterangan || '';
+            openModal('modal-sampah');
         }
 
         function simpanSampah(event) {
             event.preventDefault();
             const id = document.getElementById('input-id-sampah').value;
-            const nama = document.getElementById('input-nama-sampah').value;
-            const kategori = document.getElementById('input-kategori-sampah').value;
-            const harga = parseFloat(document.getElementById('input-harga-sampah').value);
-            const keterangan = document.getElementById('input-keterangan-sampah').value;
-
+            const data = {
+                id: id || Date.now().toString(),
+                kategori: document.getElementById('input-kategori-sampah').value.trim(),
+                nama: document.getElementById('input-nama-sampah').value.trim(),
+                harga: parseFloat(document.getElementById('input-harga-sampah').value) || 0,
+                keterangan: document.getElementById('input-keterangan-sampah').value.trim()
+            };
+            let db = getDB('db_sampah');
             if (id) {
-                // Edit
-                const index = dataSampah.findIndex(s => s.id === id);
-                if(index !== -1) {
-                    dataSampah[index] = {...dataSampah[index], nama, kategori, harga, keterangan};
-                }
+                const idx = db.findIndex(x => x.id === id);
+                if (idx !== -1) db[idx] = data;
             } else {
-                // Tambah
-                dataSampah.push({
-                    id: Date.now().toString(),
-                    nama: nama,
-                    kategori: kategori,
-                    harga: harga,
-                    keterangan: keterangan
-                });
+                db.push(data);
             }
-            simpanKeStorage();
-            renderSampah();
-            alert('Data Jenis Sampah Berhasil Disimpan!');
+            setDB('db_sampah', db);
+            alert('Data sampah berhasil disimpan!');
             closeModal('modal-sampah');
+            renderSampah();
         }
 
-        function simpanEditSetoran(event) {
-            event.preventDefault();
-            const id = document.getElementById('edit-id-setoran').value;
-            const beratBaru = parseFloat(document.getElementById('edit-berat').value);
-            const nominalBaru = parseFloat(document.getElementById('edit-nominal').value);
-
-            const index = dataSetoran.findIndex(s => s.id === id);
-            if(index !== -1) {
-                const s = dataSetoran[index];
-                const selisihNominal = nominalBaru - s.totalNominal;
-                
-                // Update data setoran
-                dataSetoran[index].totalBerat = beratBaru;
-                dataSetoran[index].totalNominal = nominalBaru;
-
-                // Update saldo nasabah terkait
-                const indexNasabah = dataNasabah.findIndex(n => n.kode === s.nasabahKode);
-                if(indexNasabah !== -1) {
-                    dataNasabah[indexNasabah].saldo = (dataNasabah[indexNasabah].saldo || 0) + selisihNominal;
-                }
-
-                // Update riwayat nasabah
-                let riwayatNasabah = JSON.parse(localStorage.getItem(`riwayat_${s.nasabahKode}`)) || [];
-                const idxRiwayat = riwayatNasabah.findIndex(r => r.jenis === 'Setoran' && r.waktu === s.waktu);
-                if(idxRiwayat !== -1) {
-                    riwayatNasabah[idxRiwayat].nominal = nominalBaru;
-                    // Opsional: update keterangan berat jika perlu
-                }
-                localStorage.setItem(`riwayat_${s.nasabahKode}`, JSON.stringify(riwayatNasabah));
-
-                simpanKeStorage();
-                // Paksa refresh data global
-                showPage('page-setoran', 'Riwayat Setoran Sampah', document.getElementById('menu-setoran'));
-                alert('Data Setoran Berhasil Diperbarui!');
-            }
-            closeModal('modal-edit-setoran');
-        }
-
-        // --- HAPUS DATA ---
-        function hapusData(tipe, id, nama) {
-            if(confirm(`Yakin ingin menghapus data "${nama}"?`)) {
-                if(tipe === 'nasabah') {
-                    dataNasabah = dataNasabah.filter(n => n.kode !== id);
-                } else if(tipe === 'sampah') {
-                    dataSampah = dataSampah.filter(s => s.id !== id);
-                }
-                simpanKeStorage();
-                if(tipe === 'nasabah') renderNasabah();
-                if(tipe === 'sampah') renderSampah();
-            }
-        }
-
-        function hapusSetoran(id) {
-            if(confirm('Yakin ingin menghapus transaksi setoran ini? Saldo nasabah akan dikurangi.')) {
-                const index = dataSetoran.findIndex(s => s.id === id);
-                if(index !== -1) {
-                    const s = dataSetoran[index];
-                    // Kurangi saldo nasabah
-                    const indexNasabah = dataNasabah.findIndex(n => n.kode === s.nasabahKode);
-                    if(indexNasabah !== -1) {
-                        dataNasabah[indexNasabah].saldo = (dataNasabah[indexNasabah].saldo || 0) - s.totalNominal;
-                    }
-                    // Hapus dari riwayat
-                    let riwayatNasabah = JSON.parse(localStorage.getItem(`riwayat_${s.nasabahKode}`)) || [];
-                    riwayatNasabah = riwayatNasabah.filter(r => !(r.jenis === 'Setoran' && r.waktu === s.waktu));
-                    localStorage.setItem(`riwayat_${s.nasabahKode}`, JSON.stringify(riwayatNasabah));
-
-                    // Hapus dari dataSetoran
-                    dataSetoran.splice(index, 1);
-                    simpanKeStorage();
-                    
-                    // Refresh halaman setoran
-                    showPage('page-setoran', 'Riwayat Setoran Sampah', document.getElementById('menu-setoran'));
-                }
-            }
+        function hapusSampah(id) {
+            if (!confirm('Hapus jenis sampah ini?')) return;
+            setDB('db_sampah', getDB('db_sampah').filter(s => s.id !== id));
+            renderSampah();
         }
 
         // ==========================================
-        // 4. LOGIKA INPUT SETORAN PETUGAS
+        // 5. RIWAYAT TRANSAKSI (GABUNGAN)
         // ==========================================
-        function updateDropdownSampah() {
-            const options = '<option value="0">-- Pilih Sampah --</option>' + 
-                dataSampah.map(s => `<option value="${s.id}" data-harga="${s.harga}">${s.nama} (Rp ${s.harga.toLocaleString('id-ID')}/kg)</option>`).join('');
-            
-            document.querySelectorAll('#list-sampah-setoran .input-jenis').forEach(select => {
-                const selectedVal = select.value;
-                select.innerHTML = options;
-                if(selectedVal !== '0' && selectedVal !== '') select.value = selectedVal;
+        function renderRiwayat() {
+            const keyword = (document.getElementById('search-riwayat')?.value || '').toLowerCase();
+            const dbNasabah = getDB('db_nasabah');
+            let all = [];
+            dbNasabah.forEach(n => {
+                const riwayat = getDB(`riwayat_${n.kode}`);
+                riwayat.forEach(r => {
+                    all.push({ ...r, nasabahNama: n.nama, nasabahKode: n.kode });
+                });
             });
-        }
-
-        function tambahBarisSetoran() {
-            const listSampah = document.getElementById('list-sampah-setoran');
-            const barisBaru = document.createElement('div');
-            barisBaru.className = 'flex flex-col sm:flex-row gap-4 items-start sm:items-center baris-sampah mt-4 border-t border-slate-100 pt-4';
-            barisBaru.innerHTML = `
-                <div class="flex-1 w-full">
-                    <label class="block text-xs text-slate-500 mb-1">Jenis Sampah</label>
-                    <select class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none input-jenis" onchange="hitungTotalSetoran()">
-                        <option value="0">-- Pilih Sampah --</option>
-                        ${dataSampah.map(s => `<option value="${s.id}" data-harga="${s.harga}">${s.nama} (Rp ${s.harga.toLocaleString('id-ID')}/kg)</option>`).join('')}
-                    </select>
-                </div>
-                <div class="w-full sm:w-32">
-                    <label class="block text-xs text-slate-500 mb-1">Berat (Kg)</label>
-                    <input type="number" min="0.1" step="0.1" placeholder="0.0" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none input-berat" oninput="hitungTotalSetoran()">
-                </div>
-                <div class="w-full sm:w-32">
-                    <label class="block text-xs text-slate-500 mb-1">Subtotal</label>
-                    <div class="font-bold text-slate-800 py-2.5 label-subtotal">Rp 0</div>
-                </div>
-                <div class="mt-5 sm:mt-0">
-                    <button type="button" class="text-red-500 hover:text-red-700 p-2 bg-red-50 rounded-lg transition btn-hapus" onclick="hapusBarisSetoran(this)">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                    </button>
-                </div>
-            `;
-            listSampah.appendChild(barisBaru);
-        }
-
-        function hapusBarisSetoran(btn) {
-            const baris = btn.closest('.baris-sampah');
-            if (document.querySelectorAll('#list-sampah-setoran .baris-sampah').length > 1) {
-                baris.remove();
-                hitungTotalSetoran();
-            } else {
-                alert('Minimal harus ada satu baris input.');
+            all.reverse();
+            if (keyword) {
+                all = all.filter(r => (r.nasabahNama || '').toLowerCase().includes(keyword) || (r.jenis || '').toLowerCase().includes(keyword) || (r.keterangan || '').toLowerCase().includes(keyword));
             }
+            const tbody = document.getElementById('tabel-riwayat-body');
+            const kosong = document.getElementById('kosong-riwayat');
+            if (all.length === 0) { tbody.innerHTML = ''; kosong.classList.remove('hidden'); return; }
+            kosong.classList.add('hidden');
+            tbody.innerHTML = all.map(r => {
+                const badge = r.isPemasukan ? 'bg-blue-100 text-blue-700' : 'bg-red-100 text-red-700';
+                const nominal = r.isPemasukan ? '+ ' + formatRupiah(r.nominal) : '- ' + formatRupiah(r.nominal);
+                const nominalClass = r.isPemasukan ? 'text-blue-600' : 'text-red-600';
+                return `
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-3 px-6 text-xs">${r.waktu}</td>
+                        <td class="py-3 px-6 font-semibold">${r.nasabahNama}<br><span class="text-xs text-slate-400 font-mono">${r.nasabahKode}</span></td>
+                        <td class="py-3 px-6"><span class="${badge} px-2 py-1 rounded text-xs font-bold">${r.jenis}</span></td>
+                        <td class="py-3 px-6 text-xs">${r.keterangan}</td>
+                        <td class="py-3 px-6 text-right font-bold ${nominalClass}">${nominal}</td>
+                    </tr>
+                `;
+            }).join('');
         }
 
-        function hitungTotalSetoran() {
-            let grandTotal = 0;
-            const barisSampah = document.querySelectorAll('#list-sampah-setoran .baris-sampah');
+        // ==========================================
+        // 6. PENGAJUAN NASABAH (Username/Email/Password/HP)
+        // ==========================================
+        function renderPengajuan() {
+            const db = getDB('db_pengajuan').slice().reverse();
+            const tbody = document.getElementById('tabel-pengajuan-body');
+            const kosong = document.getElementById('kosong-pengajuan');
+            if (db.length === 0) { tbody.innerHTML = ''; kosong.classList.remove('hidden'); return; }
+            kosong.classList.add('hidden');
+            tbody.innerHTML = db.map(p => {
+                let statusBadge = '';
+                if (p.status === 'Menunggu') statusBadge = '<span class="bg-amber-100 text-amber-700 px-2 py-1 rounded text-xs font-bold">Menunggu</span>';
+                else if (p.status === 'Disetujui') statusBadge = '<span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-bold">Disetujui</span>';
+                else if (p.status === 'Ditolak') statusBadge = '<span class="bg-red-100 text-red-700 px-2 py-1 rounded text-xs font-bold">Ditolak</span>';
 
-            barisSampah.forEach(baris => {
-                const select = baris.querySelector('.input-jenis');
-                const berat = parseFloat(baris.querySelector('.input-berat').value) || 0;
-                const subtotalLabel = baris.querySelector('.label-subtotal');
-                
-                let harga = 0;
-                if(select.value !== '0' && select.value !== '') {
-                    const selectedOption = select.options[select.selectedIndex];
-                    harga = parseFloat(selectedOption.getAttribute('data-harga')) || 0;
+                let aksi = '';
+                if (p.status === 'Menunggu') {
+                    aksi = `
+                        <button onclick="setujuiPengajuan('${p.id}')" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-xs font-bold mr-1">Setujui</button>
+                        <button onclick="tolakPengajuan('${p.id}')" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-xs font-bold">Tolak</button>
+                    `;
+                } else {
+                    aksi = `<span class="text-xs text-slate-400 italic">-</span>`;
                 }
-                
-                const subtotal = harga * berat;
-                subtotalLabel.innerText = formatRupiah(subtotal);
-                grandTotal += subtotal;
-            });
 
-            document.getElementById('total-keseluruhan-setoran').innerText = formatRupiah(grandTotal);
+                return `
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-3 px-6 text-xs">${p.waktu}</td>
+                        <td class="py-3 px-6 font-semibold">${p.nasabahNama}<br><span class="text-xs text-slate-400 font-mono">${p.nasabahKode}</span></td>
+                        <td class="py-3 px-6"><span class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs font-bold">${p.jenis}</span></td>
+                        <td class="py-3 px-6 text-xs font-mono">${p.dataLama}</td>
+                        <td class="py-3 px-6 text-xs font-mono font-bold text-slate-800">${p.dataBaru}</td>
+                        <td class="py-3 px-6">${statusBadge}</td>
+                        <td class="py-3 px-6 text-center">${aksi}</td>
+                    </tr>
+                `;
+            }).join('');
         }
 
-        function resetFormSetoran() {
-            const list = document.getElementById('list-sampah-setoran');
-            const firstRow = list.querySelector('.baris-sampah');
-            if(firstRow) {
-                firstRow.querySelector('.input-jenis').value = '0';
-                firstRow.querySelector('.input-berat').value = '';
-                firstRow.querySelector('.label-subtotal').innerText = 'Rp 0';
+        function setujuiPengajuan(id) {
+            let dbPengajuan = getDB('db_pengajuan');
+            const p = dbPengajuan.find(x => x.id === id);
+            if (!p || p.status !== 'Menunggu') return;
+            if (!confirm(`Setujui pengajuan ganti ${p.jenis} untuk ${p.nasabahNama}?`)) return;
+
+            let dbNasabah = getDB('db_nasabah');
+            const idx = dbNasabah.findIndex(n => n.kode === p.nasabahKode);
+            if (idx === -1) { alert('Nasabah tidak ditemukan!'); return; }
+
+            // Cek uniqueness untuk username/email
+            if (p.jenis === 'Username') {
+                if (dbNasabah.find(n => n.username === p.dataBaru && n.kode !== p.nasabahKode)) {
+                    alert('Username sudah dipakai nasabah lain!'); return;
+                }
+                dbNasabah[idx].username = p.dataBaru;
+            } else if (p.jenis === 'Email') {
+                if (dbNasabah.find(n => n.email === p.dataBaru && n.kode !== p.nasabahKode)) {
+                    alert('Email sudah dipakai nasabah lain!'); return;
+                }
+                dbNasabah[idx].email = p.dataBaru;
+            } else if (p.jenis === 'Password') {
+                dbNasabah[idx].password = p.dataBaru;
+            } else if (p.jenis === 'No HP' || p.jenis === 'HP') {
+                dbNasabah[idx].hp = p.dataBaru;
             }
-            document.getElementById('total-keseluruhan-setoran').innerText = 'Rp 0';
-            document.getElementById('setoran-nasabah').value = '';
+
+            setDB('db_nasabah', dbNasabah);
+            p.status = 'Disetujui';
+            setDB('db_pengajuan', dbPengajuan);
+            alert('Pengajuan disetujui!');
+            renderPengajuan();
+            renderDashboard();
+            renderNasabah();
         }
 
-        function simpanSetoran(event) {
+        function tolakPengajuan(id) {
+            if (!confirm('Tolak pengajuan ini?')) return;
+            let dbPengajuan = getDB('db_pengajuan');
+            const p = dbPengajuan.find(x => x.id === id);
+            if (!p) return;
+            p.status = 'Ditolak';
+            setDB('db_pengajuan', dbPengajuan);
+            alert('Pengajuan ditolak.');
+            renderPengajuan();
+            renderDashboard();
+        }
+
+        // ==========================================
+        // 7. LAPORAN BUG / KOMPLAIN
+        // ==========================================
+        function renderLaporan() {
+            const db = getDB('db_laporan').slice().reverse();
+            const tbody = document.getElementById('tabel-laporan-body');
+            const kosong = document.getElementById('kosong-laporan');
+            if (db.length === 0) { tbody.innerHTML = ''; kosong.classList.remove('hidden'); return; }
+            kosong.classList.add('hidden');
+            tbody.innerHTML = db.map(l => {
+                const status = l.status || 'Menunggu';
+                let statusBadge = status === 'Selesai'
+                    ? '<span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-bold">Selesai</span>'
+                    : '<span class="bg-amber-100 text-amber-700 px-2 py-1 rounded text-xs font-bold">Menunggu</span>';
+                let aksi = status === 'Selesai'
+                    ? `<button onclick="hapusLaporan('${l.id}')" class="text-red-500 hover:text-red-700 text-xs font-bold">Hapus</button>`
+                    : `<button onclick="selesaikanLaporan('${l.id}')" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-xs font-bold">Tandai Selesai</button>`;
+                return `
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-3 px-6 text-xs">${l.waktu}</td>
+                        <td class="py-3 px-6 font-semibold">${l.nasabahNama || '-'}<br><span class="text-xs text-slate-400 font-mono">${l.nasabahKode || ''}</span></td>
+                        <td class="py-3 px-6 font-semibold">${l.subjek}</td>
+                        <td class="py-3 px-6 text-xs text-slate-600 max-w-xs">${l.pesan}</td>
+                        <td class="py-3 px-6 text-center">${statusBadge}<div class="mt-2">${aksi}</div></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function selesaikanLaporan(id) {
+            let db = getDB('db_laporan');
+            const l = db.find(x => x.id === id);
+            if (!l) return;
+            l.status = 'Selesai';
+            setDB('db_laporan', db);
+            renderLaporan();
+            renderDashboard();
+        }
+
+        function hapusLaporan(id) {
+            if (!confirm('Hapus laporan ini?')) return;
+            setDB('db_laporan', getDB('db_laporan').filter(x => x.id !== id));
+            renderLaporan();
+            renderDashboard();
+        }
+
+        // ==========================================
+        // 8. PEMBERITAHUAN
+        // ==========================================
+        function toggleNasabahTarget() {
+            const target = document.getElementById('notif-target').value;
+            const field = document.getElementById('field-nasabah-target');
+            if (target === 'tertentu') field.classList.remove('hidden');
+            else field.classList.add('hidden');
+        }
+
+        function populateNotifNasabah() {
+            const db = getDB('db_nasabah');
+            document.getElementById('notif-nasabah').innerHTML = '<option value="">-- Pilih Nasabah --</option>' +
+                db.map(n => `<option value="${n.kode}">${n.nama} (${n.kode})</option>`).join('');
+        }
+
+        function kirimPemberitahuan(event) {
             event.preventDefault();
-            const nasabahKode = document.getElementById('setoran-nasabah').value;
-            
-            if (!nasabahKode) {
-                alert('Pilih nasabah terlebih dahulu!');
-                return;
+            const target = document.getElementById('notif-target').value;
+            const judul = document.getElementById('notif-judul').value.trim();
+            const pesan = document.getElementById('notif-pesan').value.trim();
+            let nasabahKode = null;
+
+            if (target === 'tertentu') {
+                nasabahKode = document.getElementById('notif-nasabah').value;
+                if (!nasabahKode) { alert('Pilih nasabah terlebih dahulu!'); return; }
             }
+            if (!judul || !pesan) { alert('Lengkapi judul dan pesan!'); return; }
 
-            const nasabah = dataNasabah.find(n => n.kode === nasabahKode);
-            if (!nasabah) return;
-
-            let totalNominal = 0;
-            let totalBerat = 0;
-            let rincian = [];
-
-            const barisSampah = document.querySelectorAll('#list-sampah-setoran .baris-sampah');
-            barisSampah.forEach(baris => {
-                const select = baris.querySelector('.input-jenis');
-                const berat = parseFloat(baris.querySelector('.input-berat').value) || 0;
-                const sampahId = select.value;
-                
-                if (sampahId && berat > 0) {
-                    const sampah = dataSampah.find(s => s.id === sampahId);
-                    if (sampah) {
-                        const subtotal = sampah.harga * berat;
-                        totalNominal += subtotal;
-                        totalBerat += berat;
-                        rincian.push(`${sampah.nama} (${berat} Kg)`);
-                    }
-                }
-            });
-
-            if (totalNominal === 0) {
-                alert('Masukkan minimal satu jenis sampah dengan berat yang valid!');
-                return;
-            }
-
-            // 1. Simpan ke dataSetoran
-            dataSetoran.push({
+            let db = getDB('db_pemberitahuan');
+            db.push({
                 id: Date.now().toString(),
                 waktu: getWaktuSekarang(),
-                nasabahKode: nasabah.kode,
-                nasabahNama: nasabah.nama,
-                totalBerat: totalBerat,
-                totalNominal: totalNominal,
-                teller: 'Petugas Admin'
+                target,
+                nasabahKode,
+                judul,
+                pesan
             });
+            setDB('db_pemberitahuan', db);
 
-            // 2. Update Saldo Nasabah
-            const indexNasabah = dataNasabah.findIndex(n => n.kode === nasabahKode);
-            dataNasabah[indexNasabah].saldo = (dataNasabah[indexNasabah].saldo || 0) + totalNominal;
-
-            // 3. Update Riwayat Nasabah
-            let riwayatNasabah = JSON.parse(localStorage.getItem(`riwayat_${nasabahKode}`)) || [];
-            riwayatNasabah.push({
-                waktu: getWaktuSekarang(),
-                jenis: 'Setoran',
-                keterangan: rincian.join(', '),
-                nominal: totalNominal,
-                isPemasukan: true
-            });
-            localStorage.setItem(`riwayat_${nasabahKode}`, JSON.stringify(riwayatNasabah));
-
-            simpanKeStorage();
-            
-            // Refresh halaman setoran
-            showPage('page-setoran', 'Riwayat Setoran Sampah', document.getElementById('menu-setoran'));
-            alert('Transaksi Setoran Berhasil Disimpan!');
-            closeModal('modal-setoran');
+            alert('Pemberitahuan berhasil dikirim!');
+            event.target.reset();
+            toggleNasabahTarget();
+            renderPemberitahuan();
         }
 
-        // Load awal
-        window.onload = () => {
-            showPage('page-dashboard', 'Dashboard', document.getElementById('menu-dashboard'));
-        };
+        function renderPemberitahuan() {
+            const db = getDB('db_pemberitahuan').slice().reverse();
+            const tbody = document.getElementById('tabel-notifikasi-body');
+            const kosong = document.getElementById('kosong-notifikasi');
+            if (db.length === 0) { tbody.innerHTML = ''; kosong.classList.remove('hidden'); return; }
+            kosong.classList.add('hidden');
+            tbody.innerHTML = db.map(p => {
+                let targetLabel = p.target === 'semua' ? '<span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded text-xs font-bold">Semua</span>' : `<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded text-xs font-bold">${p.nasabahKode}</span>`;
+                return `
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="py-3 px-4 text-xs">${p.waktu}</td>
+                        <td class="py-3 px-4">${targetLabel}</td>
+                        <td class="py-3 px-4 font-semibold">${p.judul}</td>
+                        <td class="py-3 px-4 text-xs text-slate-600 max-w-xs truncate" title="${p.pesan}">${p.pesan}</td>
+                        <td class="py-3 px-4 text-center">
+                            <button onclick="hapusPemberitahuan('${p.id}')" class="text-red-500 hover:text-red-700 text-xs font-bold">Hapus</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function hapusPemberitahuan(id) {
+            if (!confirm('Hapus pemberitahuan ini?')) return;
+            setDB('db_pemberitahuan', getDB('db_pemberitahuan').filter(x => x.id !== id));
+            renderPemberitahuan();
+        }
+
+        // ==========================================
+        // INIT SAAT HALAMAN DIMUAT
+        // ==========================================
+        window.addEventListener('load', () => {
+            // Cek sesi petugas
+            const role = localStorage.getItem('role');
+            if (role !== 'petugas') {
+                alert('Anda belum login sebagai Petugas!');
+                window.location.href = 'login.html';
+                return;
+            }
+            renderDashboard();
+        });
     </script>
 </body>
 </html>
