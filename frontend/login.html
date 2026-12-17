@@ -36,6 +36,12 @@
                 <div class="mb-6">
                     <label class="block text-slate-700 font-semibold mb-2 text-sm">Password</label>
                     <input type="password" id="login-password" title="Masukkan Password" required class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Masukkan Password">
+<div class="mt-2 text-right">
+  <button type="button" id="btnLupaPassword" class="text-xs font-medium text-emerald-700 hover:text-emerald-800 underline cursor-pointer">
+    Lupa password?
+  </button>
+</div>
+
                 </div>
                 <button type="submit" title="Tombol Masuk Sistem" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300 shadow-lg shadow-blue-500/30">
                     Masuk Sistem
@@ -97,5 +103,131 @@
     </button>
 
     <script src="login-app.js"></script>
+
+
+
+
+
+
+
+
+<div id="modalLupaPassword" style="display:none; position:fixed; inset:0; z-index:99999; align-items:center; justify-content:center; background:rgba(15,23,42,0.55); padding:16px;">
+  <div style="width:100%; max-width:430px; background:#fff; border-radius:16px; padding:24px; box-shadow:0 20px 25px -5px rgba(0,0,0,0.2); border:1px solid #e2e8f0; font-family:inherit;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+      <div>
+        <h3 style="margin:0; font-size:18px; font-weight:700; color:#1e293b;">Lupa Password Akun Nasabah</h3>
+        <p style="margin:6px 0 0; font-size:12px; color:#64748b; line-height:1.5;">
+          Password disimpan terenkripsi satu arah (Bcrypt). Isi data akun terdaftar lalu hubungi WhatsApp Admin Nasabah (<b>+6281318933776</b>) untuk bantuan reset password.
+        </p>
+      </div>
+      <button type="button" id="tutupModalLupaPassword" style="border:none; background:transparent; font-size:18px; color:#94a3b8; cursor:pointer; padding:2px 6px;">x</button>
+    </div>
+
+    <div style="margin-top:16px; display:flex; flex-direction:column; gap:12px;">
+      <div>
+        <label style="display:block; font-size:12px; font-weight:600; color:#334155; margin-bottom:4px;">Kode Nasabah / Username / Email Terdaftar *</label>
+        <input type="text" id="resetIdentitas" placeholder="Contoh: BS-202612-0001 atau rasky" style="width:100%; box-sizing:border-box; border:1px solid #cbd5e1; border-radius:10px; padding:9px 12px; font-size:13px; color:#1e293b;" />
+      </div>
+      <div>
+        <label style="display:block; font-size:12px; font-weight:600; color:#334155; margin-bottom:4px;">No. HP / WhatsApp Terdaftar *</label>
+        <input type="text" id="resetNoHp" placeholder="Contoh: 081234567890" style="width:100%; box-sizing:border-box; border:1px solid #cbd5e1; border-radius:10px; padding:9px 12px; font-size:13px; color:#1e293b;" />
+      </div>
+      <p id="resetErrorMsg" style="display:none; margin:0; font-size:12px; color:#dc2626; font-weight:500;">Harap isi Kode/Username/Email dan No. HP terdaftar terlebih dahulu.</p>
+      <p id="resetCopiedMsg" style="display:none; margin:0; font-size:12px; color:#059669; font-weight:500;">Pesan permintaan reset password berhasil disalin.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;">
+        <button type="button" id="btnKirimWaReset" style="flex:1; min-width:170px; background:#059669; color:#fff; border:none; border-radius:10px; padding:10px 14px; font-size:13px; font-weight:600; cursor:pointer;">
+          Chat WA Admin (+6281318933776)
+        </button>
+        <button type="button" id="btnSalinReset" style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; border-radius:10px; padding:10px 12px; font-size:12px; font-weight:600; cursor:pointer;">
+          Salin Pesan
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  const WA_PETUGAS = "6281318933776";
+  function bindLupaPw() {
+    const modal = document.getElementById("modalLupaPassword");
+    if (!modal) return;
+    const btnClose = document.getElementById("tutupModalLupaPassword");
+    const inputIdentitas = document.getElementById("resetIdentitas");
+    const inputNoHp = document.getElementById("resetNoHp");
+    const errMsg = document.getElementById("resetErrorMsg");
+    const copiedMsg = document.getElementById("resetCopiedMsg");
+    const btnWa = document.getElementById("btnKirimWaReset");
+    const btnSalin = document.getElementById("btnSalinReset");
+
+    const openModal = (e) => {
+      if (e) e.preventDefault();
+      if (errMsg) errMsg.style.display = "none";
+      if (copiedMsg) copiedMsg.style.display = "none";
+      modal.style.display = "flex";
+    };
+
+    const closeModal = () => {
+      modal.style.display = "none";
+    };
+
+    document.addEventListener("click", function(e) {
+      const target = e.target.closest("#btnLupaPassword");
+      if (target) {
+        openModal(e);
+        return;
+      }
+      if (e.target === modal || e.target.closest("#tutupModalLupaPassword")) {
+        closeModal();
+      }
+    }, true);
+
+    if (btnClose) btnClose.onclick = closeModal;
+
+    function buildPesan() {
+      const idVal = (inputIdentitas ? inputIdentitas.value : "").trim();
+      const hpVal = (inputNoHp ? inputNoHp.value : "").trim();
+      if (!idVal || !hpVal) {
+        if (errMsg) errMsg.style.display = "block";
+        if (copiedMsg) copiedMsg.style.display = "none";
+        return null;
+      }
+      if (errMsg) errMsg.style.display = "none";
+      return (
+        "Halo Admin Nasabah Bank Sampah C4 (+6281318933776), saya lupa password akun nasabah.\n\n" +
+        "- Kode/Username/Email: " + idVal + "\n" +
+        "- No. HP Terdaftar: " + hpVal + "\n\n" +
+        "Mohon bantuannya untuk verifikasi dan reset password akun saya. Terima kasih."
+      );
+    }
+
+    if (btnWa) {
+      btnWa.onclick = function() {
+        const pesan = buildPesan();
+        if (!pesan) return;
+        window.open("https://wa.me/" + WA_PETUGAS + "?text=" + encodeURIComponent(pesan), "_blank", "noopener");
+      };
+    }
+
+    if (btnSalin) {
+      btnSalin.onclick = async function() {
+        const pesan = buildPesan();
+        if (!pesan) return;
+        try {
+          await navigator.clipboard.writeText(pesan);
+          if (copiedMsg) copiedMsg.style.display = "block";
+        } catch (err) {
+          alert(pesan);
+        }
+      };
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindLupaPw);
+  } else {
+    bindLupaPw();
+  }
+})();
+</script>
+
 </body>
 </html>

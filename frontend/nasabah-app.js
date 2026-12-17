@@ -47,7 +47,7 @@ async function loadAllData() {
 function showPage(pageId, title, element) {
     document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden-page'));
     document.getElementById(pageId).classList.remove('hidden-page');
-    document.getElementById('header-title').innerText = title;
+    { const _el = document.getElementById('header-title'); if (_el) _el.innerText = title; }
     document.querySelectorAll('.menu-link').forEach(l => {
         l.classList.remove('bg-blue-600', 'text-white');
         l.classList.add('text-slate-600', 'hover:bg-blue-50', 'hover:text-blue-600');
@@ -69,22 +69,21 @@ function handleLogout() {
 }
 
 function updateUI() {
-    document.getElementById('header-greeting').innerText = `Halo, ${currentUser.nama.split(' ')[0]}`;
-    document.getElementById('header-avatar').innerText = currentUser.nama.charAt(0).toUpperCase();
-    document.getElementById('profil-nama').innerText = currentUser.nama;
-    document.getElementById('profil-id').innerText = `ID Nasabah: ${currentUser.kode}`;
+    { const _el = document.getElementById('header-greeting'); if (_el) _el.innerText = `Halo, ${currentUser.nama.split(' ')[0]}`; }
+    { const _el = document.getElementById('header-avatar'); if (_el) _el.innerText = currentUser.nama.charAt(0).toUpperCase(); }
+    { const _el = document.getElementById('profil-nama'); if (_el) _el.innerText = currentUser.nama; }
+    { const _el = document.getElementById('profil-id'); if (_el) _el.innerText = `ID Nasabah: ${currentUser.kode}`; }
     document.getElementById('input-profil-nama').value = currentUser.nama;
     document.getElementById('input-profil-alamat').value = currentUser.alamat || '';
-    document.getElementById('profil-username').innerText = currentUser.username || '-';
-    document.getElementById('profil-email').innerText = currentUser.email || 'Belum ada email';
-    document.getElementById('profil-hp').innerText = currentUser.hp || '-';
-    document.getElementById('profil-password').innerText = isPasswordShown ? 'Terenkripsi (Bcrypt)' : '••••••••';
-
-    document.getElementById('saldo-dashboard').innerText = formatRupiah(saldoSaatIni);
-    document.getElementById('id-nasabah-dash').innerText = `ID Nasabah: ${currentUser.kode}`;
-    document.getElementById('total-transaksi-dash').innerText = `${totalTransaksi} Kali`;
-    document.getElementById('total-sampah-dash').innerText = `${totalBeratSampah.toFixed(2)} Kg`;
-    document.getElementById('saldo-tersedia-teks').innerText = formatRupiah(saldoSaatIni);
+    { const _el = document.getElementById('profil-username'); if (_el) _el.innerText = currentUser.username || '-'; }
+    { const _el = document.getElementById('profil-email'); if (_el) _el.innerText = currentUser.email || 'Belum ada email'; }
+    { const _el = document.getElementById('profil-hp'); if (_el) _el.innerText = currentUser.hp || '-'; }
+    _restoreSavedAvatar();
+    { const _el = document.getElementById('saldo-dashboard'); if (_el) _el.innerText = formatRupiah(saldoSaatIni); }
+    { const _el = document.getElementById('id-nasabah-dash'); if (_el) _el.innerText = `ID Nasabah: ${currentUser.kode}`; }
+    { const _el = document.getElementById('total-transaksi-dash'); if (_el) _el.innerText = `${totalTransaksi} Kali`; }
+    { const _el = document.getElementById('total-sampah-dash'); if (_el) _el.innerText = `${totalBeratSampah.toFixed(2)} Kg`; }
+    { const _el = document.getElementById('saldo-tersedia-teks'); if (_el) _el.innerText = formatRupiah(saldoSaatIni); }
 
     const tbody = document.getElementById('tabel-riwayat-body');
     const pesanKosong = document.getElementById('pesan-kosong');
@@ -125,10 +124,10 @@ function hitungTotal() {
         const berat = parseFloat(b.querySelector('.input-berat').value) || 0;
         const harga = (sel.value !== '0' && sel.selectedIndex >= 0) ? (parseFloat(sel.options[sel.selectedIndex].getAttribute('data-harga')) || 0) : 0;
         const sub = harga * berat;
-        b.querySelector('.label-subtotal').innerText = formatRupiah(sub);
+        { const _sub = b.querySelector('.label-subtotal'); if (_sub) _sub.innerText = formatRupiah(sub); }
         total += sub;
     });
-    document.getElementById('total-keseluruhan').innerText = formatRupiah(total);
+    { const _el = document.getElementById('total-keseluruhan'); if (_el) _el.innerText = formatRupiah(total); }
 }
 
 function bacaJenisSampah(sel) {
@@ -148,12 +147,13 @@ async function prosesSetoran() {
     if (items.length === 0) return alert('Pilih jenis sampah dan masukkan berat terlebih dahulu!');
     try {
         const res = await apiFetch('/api/setoran', { method: 'POST', body: JSON.stringify({ items }) });
-        document.getElementById('struk-total-berat').innerText = Number(res.totalBerat).toFixed(2) + ' Kg';
-        document.getElementById('struk-waktu-setor').innerText = res.waktu;
-        document.getElementById('struk-total-setor').innerText = '+ ' + formatRupiah(res.totalNominal);
+        { const _el = document.getElementById('struk-total-berat'); if (_el) _el.innerText = Number(res.totalBerat).toFixed(2) + ' Kg'; }
+        { const _el = document.getElementById('struk-waktu-setor'); if (_el) _el.innerText = res.waktu; }
+        { const _el = document.getElementById('struk-total-setor'); if (_el) _el.innerText = '+ ' + formatRupiah(res.totalNominal); }
         document.getElementById('form-setor-container').classList.add('hidden');
         document.getElementById('struk-setor-container').classList.remove('hidden');
-        await loadAllData(); updateUI();
+        await loadAllData();
+        if (typeof _restoreSavedAvatar === 'function') _restoreSavedAvatar(); updateUI();
         if (isAudioGuideActive) speak(`Setoran berhasil. Saldo didapat ${formatRupiah(res.totalNominal)}.`);
     } catch (err) { alert(err.message); }
 }
@@ -165,7 +165,7 @@ function resetFormSetor() {
     const first = list.querySelector('.baris-sampah').cloneNode(true);
     first.querySelector('.input-jenis').value = '0';
     first.querySelector('.input-berat').value = '';
-    first.querySelector('.label-subtotal').innerText = 'Rp 0';
+    { const _sub0 = first.querySelector('.label-subtotal'); if (_sub0) _sub0.innerText = 'Rp 0'; }
     list.innerHTML = ''; list.appendChild(first);
     updateDropdownSampah(); hitungTotal();
 }
@@ -175,9 +175,9 @@ function validasiTarik() {
     const btn = document.getElementById('btn-tarik');
     const err = document.getElementById('error-tarik');
     err.classList.add('hidden'); btn.disabled = true;
-    if (nom > 0 && nom < 10000) { err.innerText = "Gagal: Minimal penarikan Rp 10.000!"; err.classList.remove('hidden'); return; }
-    if (nom > saldoSaatIni) { err.innerText = "Gagal: Melebihi saldo tersedia!"; err.classList.remove('hidden'); return; }
-    if (nom > 0 && nom % 5000 !== 0) { err.innerText = "Gagal: Harus kelipatan Rp 5.000!"; err.classList.remove('hidden'); return; }
+    if (nom > 0 && nom < 10000) { if (err) { err.innerText = "Gagal: Minimal penarikan Rp 10.000!"; err.classList.remove('hidden'); } return; }
+    if (nom > saldoSaatIni) { if (err) { err.innerText = "Gagal: Melebihi saldo tersedia!"; err.classList.remove('hidden'); } return; }
+    if (nom > 0 && nom % 5000 !== 0) { if (err) { err.innerText = "Gagal: Harus kelipatan Rp 5.000!"; err.classList.remove('hidden'); } return; }
     if (nom >= 10000) btn.disabled = false;
 }
 
@@ -185,12 +185,13 @@ async function prosesTarik() {
     const nominal = parseFloat(document.getElementById('input-tarik').value);
     try {
         const res = await apiFetch('/api/penarikan', { method: 'POST', body: JSON.stringify({ nominal }) });
-        document.getElementById('struk-nominal').innerText = formatRupiah(res.nominal);
-        document.getElementById('struk-sisa-saldo').innerText = formatRupiah(res.sisaSaldo);
-        document.getElementById('struk-waktu').innerText = res.waktu;
+        { const _el = document.getElementById('struk-nominal'); if (_el) _el.innerText = formatRupiah(res.nominal); }
+        { const _el = document.getElementById('struk-sisa-saldo'); if (_el) _el.innerText = formatRupiah(res.sisaSaldo); }
+        { const _el = document.getElementById('struk-waktu'); if (_el) _el.innerText = res.waktu; }
         document.getElementById('form-tarik-container').classList.add('hidden');
         document.getElementById('struk-tarik-container').classList.remove('hidden');
-        await loadAllData(); updateUI();
+        await loadAllData();
+        if (typeof _restoreSavedAvatar === 'function') _restoreSavedAvatar(); updateUI();
         if (isAudioGuideActive) speak(`Penarikan berhasil sebesar ${formatRupiah(res.nominal)}.`);
     } catch (err) { alert(err.message); }
 }
@@ -201,22 +202,105 @@ function resetFormTarik() {
     document.getElementById('input-tarik').value = '';
     document.getElementById('btn-tarik').disabled = true;
 }
+let _pendingAvatarDataUrl = "";
+
+function _getAvatarStorageKey() {
+    const u = (typeof currentUser !== 'undefined' && currentUser) ? currentUser : null;
+    const idPart = (u && (u.kode || u.id || u.username)) ? String(u.kode || u.id || u.username) : 'default';
+    return 'bs_c4_avatar_' + idPart;
+}
+
+function _restoreSavedAvatar() {
+    const img = document.getElementById('preview-avatar');
+    if (!img) return;
+    try {
+        const u = (typeof currentUser !== 'undefined' && currentUser) ? currentUser : null;
+        if (u && typeof u.avatar === 'string' && u.avatar.startsWith('data:image/')) {
+            img.src = u.avatar;
+            try { localStorage.setItem(_getAvatarStorageKey(), u.avatar); } catch (_) {}
+            return;
+        }
+        const key = _getAvatarStorageKey();
+        let saved = localStorage.getItem(key);
+        if (!saved && key !== 'bs_c4_avatar_default') {
+            saved = localStorage.getItem('bs_c4_avatar_default');
+        }
+        if (saved && saved.startsWith('data:image/')) {
+            img.src = saved;
+        }
+    } catch (_) {}
+}
+
 async function simpanProfil(e) {
     e.preventDefault();
     try {
+        const img = document.getElementById('preview-avatar');
+        const currentSrc = _pendingAvatarDataUrl || (img ? (img.getAttribute('src') || img.src || '') : '');
+        const payload = {
+            nama: document.getElementById('input-profil-nama').value,
+            alamat: document.getElementById('input-profil-alamat').value
+        };
+        if (currentSrc.startsWith('data:image/')) {
+            payload.avatar = currentSrc;
+        }
         await apiFetch('/api/nasabah/me', {
             method: 'PUT',
-            body: JSON.stringify({ nama: document.getElementById('input-profil-nama').value, alamat: document.getElementById('input-profil-alamat').value })
+            body: JSON.stringify(payload)
         });
-        await loadAllData(); updateUI(); alert('Profil berhasil diperbarui!');
-    } catch (err) { alert(err.message); }
+        if (currentSrc.startsWith('data:image/')) {
+            try {
+                localStorage.setItem(_getAvatarStorageKey(), currentSrc);
+                _pendingAvatarDataUrl = "";
+            } catch (_) {}
+        }
+        await loadAllData();
+        updateUI();
+        _restoreSavedAvatar();
+        alert('Profil berhasil diperbarui!');
+    } catch (err) {
+        alert(err.message);
+    }
 }
 
 function previewImage(e) {
-    const r = new FileReader();
-    r.onload = () => { document.getElementById('preview-avatar').src = r.result; };
-    if (e.target.files[0]) r.readAsDataURL(e.target.files[0]);
+    const file = e && e.target && e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+        const rawDataUrl = ev.target.result;
+        const imgObj = new Image();
+        imgObj.onload = function() {
+            const maxDim = 420;
+            let w = imgObj.width || maxDim;
+            let h = imgObj.height || maxDim;
+            if (w > maxDim || h > maxDim) {
+                if (w >= h) {
+                    h = Math.round((h * maxDim) / w);
+                    w = maxDim;
+                } else {
+                    w = Math.round((w * maxDim) / h);
+                    h = maxDim;
+                }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(imgObj, 0, 0, w, h);
+            const compressed = canvas.toDataURL('image/jpeg', 0.82);
+            _pendingAvatarDataUrl = compressed;
+            const targetImg = document.getElementById('preview-avatar');
+            if (targetImg) targetImg.src = compressed;
+        };
+        imgObj.src = rawDataUrl;
+    };
+    reader.readAsDataURL(file);
 }
+
+window.addEventListener('DOMContentLoaded', function() {
+    setTimeout(_restoreSavedAvatar, 200);
+    setTimeout(_restoreSavedAvatar, 800);
+});
 
 function togglePassword() { isPasswordShown = !isPasswordShown; updateUI(); }
 
@@ -241,7 +325,7 @@ function bukaModalPengajuan(jenis) {
     const modal = document.getElementById('modal-pengajuan');
     modal.classList.remove('hidden'); modal.classList.add('flex');
     document.getElementById('pengajuan-jenis').value = jenis;
-    document.getElementById('modal-pengajuan-title').innerText = `Ajukan Ganti ${jenis}`;
+    { const _el = document.getElementById('modal-pengajuan-title'); if (_el) _el.innerText = `Ajukan Ganti ${jenis}`; }
     const map = { 'Username': ['field-username-baru','input-username-baru'], 'Email': ['field-email-baru','input-email-baru'], 'No HP': ['field-hp-baru','input-hp-baru'], 'Password': ['field-pass-baru','input-pass-baru'] };
     Object.values(map).forEach(([f, i]) => { document.getElementById(f).style.display = 'none'; document.getElementById(i).required = false; document.getElementById(i).value = ''; });
     document.getElementById(map[jenis][0]).style.display = 'block';
@@ -283,7 +367,7 @@ function renderRiwayatLaporanSaya() {
 function renderNotifBadge() {
     const unread = myNotifList.filter(n => !n.isRead).length;
     const badge = document.getElementById('notif-badge');
-    if (unread > 0) { badge.innerText = unread > 9 ? '9+' : unread; badge.classList.remove('hidden'); }
+    if (unread > 0 && badge) { badge.innerText = unread > 9 ? '9+' : unread; badge.classList.remove('hidden'); }
     else badge.classList.add('hidden');
 }
 
@@ -301,8 +385,8 @@ function tutupPanelNotifikasi() { const m = document.getElementById('modal-notif
 function toggleAudioGuide() {
     isAudioGuideActive = !isAudioGuideActive; localStorage.setItem('isAudioGuideActive', isAudioGuideActive);
     const btn = document.getElementById('audio-guide-btn'), text = document.getElementById('audio-text');
-    if (isAudioGuideActive) { btn.classList.replace('bg-yellow-500','bg-green-500'); text.innerText = 'Pemandu Suara: ON'; speak("Pemandu suara diaktifkan."); attachAudioListeners(); }
-    else { btn.classList.replace('bg-green-500','bg-yellow-500'); text.innerText = 'Pemandu Suara: OFF'; speak("Pemandu suara dimatikan."); }
+    if (isAudioGuideActive) { if (btn) btn.classList.replace('bg-yellow-500','bg-green-500'); if (text) text.innerText = 'Pemandu Suara: ON'; speak("Pemandu suara diaktifkan."); attachAudioListeners(); }
+    else { if (btn) btn.classList.replace('bg-green-500','bg-yellow-500'); if (text) text.innerText = 'Pemandu Suara: OFF'; speak("Pemandu suara dimatikan."); }
 }
 function attachAudioListeners() {
     document.querySelectorAll('a, button, input, select, textarea').forEach(el => {
@@ -312,9 +396,33 @@ function attachAudioListeners() {
 }
 function speak(text) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'id-ID'; window.speechSynthesis.speak(u); }
 function bacakanElemen(el) { const label = el.getAttribute('title') || el.innerText || el.placeholder || ''; if (label.trim()) speak(label); }
-function bacakanHalamanAktif(id) { if (id === 'page-dashboard') speak(`Halaman Dashboard. Saldo Anda ${document.getElementById('saldo-dashboard').innerText}`); }
+function bacakanHalamanAktif(id) { if (id === 'page-dashboard') speak(`Halaman Dashboard. Saldo Anda ${(document.getElementById('saldo-dashboard')?.innerText || '')}`); }
 
 window.onload = async () => {
-    if (isAudioGuideActive) { document.getElementById('audio-text').innerText = 'Pemandu Suara: ON'; attachAudioListeners(); }
-    await loadAllData(); updateDropdownSampah(); updateUI(); renderNotifBadge(); renderPengajuanStatus(); renderRiwayatLaporanSaya();
+    if (isAudioGuideActive) { { const _el = document.getElementById('audio-text'); if (_el) _el.innerText = 'Pemandu Suara: ON'; } attachAudioListeners(); }
+    await loadAllData();
+        if (typeof _restoreSavedAvatar === 'function') _restoreSavedAvatar(); updateDropdownSampah(); updateUI(); renderNotifBadge(); renderPengajuanStatus(); renderRiwayatLaporanSaya();
 };
+window.addEventListener('load', function() {
+    setTimeout(function() {
+        if (typeof _restoreSavedAvatar === 'function') {
+            _restoreSavedAvatar();
+            console.log('[AVATAR DEBUG] load+1200ms key=', typeof _getAvatarStorageKey === 'function' ? _getAvatarStorageKey() : 'none', 'currentUser=', typeof currentUser !== 'undefined' ? currentUser : null);
+        }
+    }, 1200);
+});
+
+
+(function() {
+  const _origLoadAllData = typeof loadAllData === 'function' ? loadAllData : null;
+  if (_origLoadAllData) {
+    window.loadAllData = async function() {
+      const res = await _origLoadAllData.apply(this, arguments);
+      try {
+        if (typeof updateUI === 'function') updateUI();
+        if (typeof _restoreSavedAvatar === 'function') _restoreSavedAvatar();
+      } catch (_) {}
+      return res;
+    };
+  }
+})();

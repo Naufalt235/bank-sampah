@@ -126,3 +126,74 @@ async function handleLogin(e) {
     }
     return false;
 }
+
+// Handler Modal Lupa Password
+document.addEventListener("DOMContentLoaded", function () {
+  const WA_PETUGAS = "6281318933776";
+  const btnOpen = document.getElementById("btnLupaPassword");
+  const modal = document.getElementById("modalLupaPassword");
+  const btnClose = document.getElementById("tutupModalLupaPassword");
+  const inputIdentitas = document.getElementById("resetIdentitas");
+  const inputNoHp = document.getElementById("resetNoHp");
+  const errMsg = document.getElementById("resetErrorMsg");
+  const copiedMsg = document.getElementById("resetCopiedMsg");
+  const btnWa = document.getElementById("btnKirimWaReset");
+  const btnSalin = document.getElementById("btnSalinReset");
+
+  if (!btnOpen || !modal) return;
+
+  btnOpen.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (errMsg) errMsg.style.display = "none";
+    if (copiedMsg) copiedMsg.style.display = "none";
+    modal.style.display = "flex";
+  });
+
+  if (btnClose) {
+    btnClose.addEventListener("click", function () {
+      modal.style.display = "none";
+    });
+  }
+
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) modal.style.display = "none";
+  });
+
+  function buildPesan() {
+    const idVal = (inputIdentitas ? inputIdentitas.value : "").trim();
+    const hpVal = (inputNoHp ? inputNoHp.value : "").trim();
+    if (!idVal || !hpVal) {
+      if (errMsg) errMsg.style.display = "block";
+      if (copiedMsg) copiedMsg.style.display = "none";
+      return null;
+    }
+    if (errMsg) errMsg.style.display = "none";
+    return (
+      "Halo Petugas Bank Sampah C4, saya lupa password akun nasabah.\n\n" +
+      "• Kode/Username/Email: " + idVal + "\n" +
+      "• No. HP Terdaftar: " + hpVal + "\n\n" +
+      "Mohon bantuannya untuk verifikasi dan reset password akun saya. Terima kasih."
+    );
+  }
+
+  if (btnWa) {
+    btnWa.addEventListener("click", function () {
+      const pesan = buildPesan();
+      if (!pesan) return;
+      window.open("https://wa.me/" + WA_PETUGAS + "?text=" + encodeURIComponent(pesan), "_blank", "noopener");
+    });
+  }
+
+  if (btnSalin) {
+    btnSalin.addEventListener("click", async function () {
+      const pesan = buildPesan();
+      if (!pesan) return;
+      try {
+        await navigator.clipboard.writeText(pesan);
+        if (copiedMsg) copiedMsg.style.display = "block";
+      } catch (e) {
+        alert(pesan);
+      }
+    });
+  }
+});

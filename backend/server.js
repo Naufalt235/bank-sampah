@@ -270,6 +270,7 @@ app.get('/api/nasabah', authMiddleware, requireRole('petugas'), async (req, res)
             email: n.email,
             hp: n.hp,
             alamat: n.alamat,
+            avatar: n.avatar || null,
             saldo: Number(n.saldo),
             tglDaftar: n.tgl_daftar
         })));
@@ -291,6 +292,7 @@ app.get('/api/nasabah/me', authMiddleware, requireRole('nasabah'), async (req, r
             email: n.email,
             hp: n.hp,
             alamat: n.alamat,
+            avatar: n.avatar || null,
             saldo: Number(n.saldo),
             tglDaftar: n.tgl_daftar
         });
@@ -299,11 +301,44 @@ app.get('/api/nasabah/me', authMiddleware, requireRole('nasabah'), async (req, r
     }
 });
 
+async function ensureNasabahAvatarColumn() {
+    try {
+        await pool.query("ALTER TABLE nasabah ADD COLUMN avatar LONGTEXT NULL");
+    } catch (err) {
+        if (err && err.code !== 'ER_DUP_FIELDNAME') {
+            console.warn("Cek kolom avatar nasabah:", err.message);
+        }
+    }
+}
+
 app.put('/api/nasabah/me', authMiddleware, requireRole('nasabah'), async (req, res) => {
-    const { nama, alamat } = req.body;
+    const { nama, alamat, avatar } = req.body;
     if (!nama || !alamat) return res.status(400).json({ error: 'Nama dan alamat wajib diisi.' });
     try {
-        await pool.query('UPDATE nasabah SET nama = ?, alamat = ? WHERE kode = ?', [nama.trim(), alamat.trim(), req.user.kode]);
+        await ensureNasabahAvatarColumn();
+        if (typeof avatar === 'string') {
+            if (avatar.startsWith('data:image/')) {
+                await pool.query(
+                    'UPDATE nasabah SET nama = ?, alamat = ?, avatar = ? WHERE kode = ?',
+                    [nama.trim(), alamat.trim(), avatar, req.user.kode]
+                );
+            } else if (avatar === '') {
+                await pool.query(
+                    'UPDATE nasabah SET nama = ?, alamat = ?, avatar = NULL WHERE kode = ?',
+                    [nama.trim(), alamat.trim(), req.user.kode]
+                );
+            } else {
+                await pool.query(
+                    'UPDATE nasabah SET nama = ?, alamat = ? WHERE kode = ?',
+                    [nama.trim(), alamat.trim(), req.user.kode]
+                );
+            }
+        } else {
+            await pool.query(
+                'UPDATE nasabah SET nama = ?, alamat = ? WHERE kode = ?',
+                [nama.trim(), alamat.trim(), req.user.kode]
+            );
+        }
         res.json({ message: 'Profil berhasil diperbarui!' });
     } catch (err) {
         res.status(500).json({ error: err.message });

@@ -26,12 +26,110 @@
             40%, 80% { transform: rotate(15deg); }
         }
         .bell-shake { animation: bellShake 1s ease-in-out; }
+
+            main > div.p-8 .grid [class*="p-6"] {
+                padding: 0.875rem !important;
+            }
+            main > div.p-8 .grid .text-3xl,
+            main > div.p-8 .grid .text-2xl {
+                font-size: 1.25rem !important;
+                line-height: 1.5rem !important;
+                word-break: break-word;
+            }
+            main > div.p-8 a,
+            main > div.p-8 button {
+                flex-shrink: 0;
+            }
+            main > div.p-8 h2,
+            main > div.p-8 h3 {
+                line-height: 1.3;
+            }
+        }
+    
+        @media (max-width: 767px) {
+            html, body { max-width: 100vw; overflow-x: hidden; }
+            main > header { height: 4rem !important; padding-left: 1rem !important; padding-right: 1rem !important; }
+            main > header h1 { font-size: 1.125rem !important; line-height: 1.4 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45vw; }
+            main > div.p-8 { padding: 1rem !important; }
+            table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+            /* Dashboard ringkasan tetap 2 kolom rapi */
+            #page-dashboard .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.75rem !important; }
+            #page-dashboard .grid [class*="p-6"] { padding: 0.875rem !important; }
+            #page-dashboard .grid .text-3xl,
+            #page-dashboard .grid .text-2xl { font-size: 1.125rem !important; line-height: 1.4rem !important; word-break: break-word; }
+
+            /* Halaman profil & form di HP: 1 kolom penuh agar tidak sempit & tidak meluber */
+            #page-profil [class*="p-8"],
+            #page-setor [class*="p-8"],
+            #page-tarik [class*="p-8"] { padding: 1rem !important; }
+            #page-profil .grid,
+            #page-setor .grid,
+            #page-tarik .grid { grid-template-columns: minmax(0, 1fr) !important; gap: 0.875rem !important; }
+            #page-profil .flex,
+            #page-profil .space-y-4 > div { min-width: 0; max-width: 100%; }
+            #page-profil p,
+            #page-profil h2,
+            #page-profil h3,
+            #page-profil span { overflow-wrap: anywhere; word-break: break-word; }
+            #page-profil button[id^="btn-ganti-"] { width: 100% !important; text-align: center; justify-content: center; }
+
+            /* Tombol pemandu suara di HP lebih ringkas & tidak menutupi teks */
+            button[onclick*="toggleAudioGuide"],
+            #audio-btn { transform: scale(0.85); transform-origin: bottom right; }
+        }
+    
+        @media (max-width: 767px) {
+            #profil-email {
+                display: block;
+                max-width: 100%;
+                min-width: 0;
+                word-break: break-all !important;
+                overflow-wrap: anywhere !important;
+            }
+            #profil-email-wrap,
+            #profil-email {
+                min-width: 0;
+            }
+        }
+    
+        .avatar-container,
+        #preview-avatar {
+            width: 96px !important;
+            height: 96px !important;
+            min-width: 96px !important;
+            min-height: 96px !important;
+            max-width: 96px !important;
+            max-height: 96px !important;
+            border-radius: 9999px !important;
+            flex: 0 0 96px !important;
+            aspect-ratio: 1 / 1 !important;
+        }
+        #preview-avatar {
+            width: 100% !important;
+            height: 100% !important;
+            min-width: 100% !important;
+            min-height: 100% !important;
+            object-fit: cover !important;
+            display: block !important;
+        }
+        @media (max-width: 767px) {
+            #header-greeting {
+                white-space: nowrap !important;
+                flex-shrink: 0 !important;
+                line-height: 1.2 !important;
+            }
+            #page-profil > div > .flex.items-center {
+                align-items: center !important;
+                gap: 1rem !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-slate-50 flex h-screen overflow-hidden text-slate-700 relative">
 
     <!-- ==================== SIDEBAR ==================== -->
-    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col hidden md:flex shadow-sm z-20">
+    <aside id="mobile-sidebar" class="w-64 bg-white border-r border-slate-200 flex flex-col  hidden md:flex shadow-sm z-20">
         <div class="h-20 flex items-center px-6 border-b border-slate-100 bg-blue-600 text-white">
             <div class="w-8 h-8 bg-white text-blue-600 rounded-full flex items-center justify-center mr-3 font-bold">♻️</div>
             <h2 class="text-xl font-bold tracking-wider">Nasabah</h2>
@@ -68,17 +166,24 @@
         </div>
     </aside>
 
-    <!-- ==================== MAIN CONTENT ==================== -->
+    
+<div id="mobile-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/50 z-30 hidden md:hidden"></div>
+<!-- ==================== MAIN CONTENT ==================== -->
     <main class="flex-1 flex flex-col overflow-y-auto relative">
         <header class="bg-white h-20 flex items-center justify-between px-8 border-b border-slate-200 sticky top-0 z-10">
-            <h1 class="text-2xl font-bold text-slate-800" id="header-title">Dashboard</h1>
+            <div class="flex items-center gap-2.5 min-w-0">
+                <button type="button" id="btn-mobile-menu" onclick="event.preventDefault(); event.stopPropagation(); toggleMobileSidebar();" aria-label="Buka Menu" class="md:hidden p-2 -ml-1 rounded-lg text-slate-600 hover:bg-slate-100 shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <h1 class="text-2xl font-bold text-slate-800 truncate" id="header-title">Dashboard</h1>
+            </div>
             <div class="flex items-center gap-3">
                 <!-- 🔔 TOMBOL LONCENG NOTIFIKASI (di kiri nama) -->
                 <button id="notif-bell" onclick="bukaPanelNotifikasi()" class="relative p-2 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-full transition" title="Pemberitahuan dari Petugas">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
                     <span id="notif-badge" class="hidden absolute -top-0.5 -right-0.5 bg-red-500 text-white text-xs font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1">0</span>
                 </button>
-                <span class="text-sm font-semibold text-slate-600" id="header-greeting">Halo, Nasabah</span>
+                <span class="text-sm font-semibold text-slate-600" id="header-greeting" class="hidden sm:inline whitespace-nowrap shrink-0">Halo, Nasabah</span>
                 <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold" id="header-avatar">N</div>
             </div>
         </header>
@@ -310,50 +415,41 @@
                         <h3 class="text-lg font-bold text-slate-800 mb-4">Keamanan & Akun</h3>
                         <div class="space-y-4">
                             <!-- USERNAME -->
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-slate-50 p-4 rounded-xl border border-slate-200 gap-4">
+                            <div class="flex flex-col gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 min-w-0">
                                 <div>
                                     <p class="text-xs text-slate-500 font-semibold uppercase">Username</p>
                                     <p class="font-bold text-slate-800" id="profil-username">-</p>
                                 </div>
-                                <button onclick="bukaModalPengajuan('Username')" id="btn-ganti-username" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-sm">
+                                <button type="button" onclick="bukaModalPengajuan('Username')" id="btn-ganti-username" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-sm shrink-0">
                                     Ajukan Ganti Username
                                 </button>
                             </div>
 
                             <!-- EMAIL -->
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-slate-50 p-4 rounded-xl border border-slate-200 gap-4">
+                            <div class="flex flex-col gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 min-w-0">
                                 <div>
                                     <p class="text-xs text-slate-500 font-semibold uppercase">Email</p>
-                                    <p class="font-bold text-slate-800" id="profil-email">-</p>
+                                    <p class="font-bold text-slate-800" id="profil-email" class="break-all min-w-0">-</p>
                                 </div>
-                                <button onclick="bukaModalPengajuan('Email')" id="btn-ganti-email" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-sm">
+                                <button type="button" onclick="bukaModalPengajuan('Email')" id="btn-ganti-email" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-sm shrink-0">
                                     Ajukan Ganti Email
                                 </button>
                             </div>
 
-                            <!-- NO HP (sekarang lewat pengajuan) -->
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-slate-50 p-4 rounded-xl border border-slate-200 gap-4">
+                            <!-- NO HP -->
+                            <div class="flex flex-col gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 min-w-0">
                                 <div>
-                                    <p class="text-xs text-slate-500 font-semibold uppercase">Nomor HP / WhatsApp</p>
+                                    <p class="text-xs text-slate-500 font-semibold uppercase">No. HP / WhatsApp</p>
                                     <p class="font-bold text-slate-800" id="profil-hp">-</p>
                                 </div>
-                                <button onclick="bukaModalPengajuan('No HP')" id="btn-ganti-hp" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-sm">
+                                <button type="button" onclick="bukaModalPengajuan('No HP')" id="btn-ganti-no-hp" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-sm shrink-0">
                                     Ajukan Ganti No HP
                                 </button>
                             </div>
 
                             <!-- PASSWORD -->
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-slate-50 p-4 rounded-xl border border-slate-200 gap-4">
-                                <div>
-                                    <p class="text-xs text-slate-500 font-semibold uppercase">Password</p>
-                                    <div class="flex items-center gap-2">
-                                        <p class="font-bold text-slate-800 font-mono" id="profil-password">••••••••</p>
-                                        <button type="button" onclick="togglePassword()" class="text-slate-400 hover:text-blue-600 transition" title="Tampilkan/Sembunyikan Password">
-                                            <svg id="icon-eye" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                                        </button>
-                                    </div>
-                                </div>
-                                <button onclick="bukaModalPengajuan('Password')" id="btn-ganti-password" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-sm">
+                            <div class="flex justify-end pt-1">
+                                <button type="button" onclick="bukaModalPengajuan('Password')" id="btn-ganti-password" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-sm shrink-0">
                                     Ajukan Ganti Password
                                 </button>
                             </div>
@@ -478,5 +574,68 @@
     </button>
 
     <script src="nasabah-app.js"></script>
+
+<script>
+function toggleMobileSidebar(forceState) {
+  var aside = document.getElementById('mobile-sidebar');
+  var backdrop = document.getElementById('mobile-backdrop');
+  if (!aside || !backdrop) return;
+  var isOpen = aside.getAttribute('data-open') === '1';
+  var nextOpen = (typeof forceState === 'boolean') ? forceState : !isOpen;
+  if (nextOpen) {
+    aside.setAttribute('data-open', '1');
+    aside.classList.remove('hidden');
+    aside.style.display = 'flex';
+    aside.style.position = 'fixed';
+    aside.style.top = '0';
+    aside.style.bottom = '0';
+    aside.style.left = '0';
+    aside.style.width = '16rem';
+    aside.style.zIndex = '50';
+    aside.style.backgroundColor = '#ffffff';
+    backdrop.classList.remove('hidden');
+    backdrop.style.display = 'block';
+    backdrop.style.zIndex = '40';
+  } else {
+    aside.setAttribute('data-open', '0');
+    if (window.innerWidth < 768) {
+      aside.classList.add('hidden');
+      aside.style.display = 'none';
+    } else {
+      aside.style.display = '';
+    }
+    aside.style.position = '';
+    aside.style.top = '';
+    aside.style.bottom = '';
+    aside.style.left = '';
+    aside.style.width = '';
+    aside.style.zIndex = '';
+    backdrop.classList.add('hidden');
+    backdrop.style.display = 'none';
+  }
+}
+window.addEventListener('resize', function() {
+  var aside = document.getElementById('mobile-sidebar');
+  var backdrop = document.getElementById('mobile-backdrop');
+  if (!aside || !backdrop) return;
+  if (window.innerWidth >= 768) {
+    aside.classList.remove('hidden');
+    aside.style.display = '';
+    aside.style.position = '';
+    aside.style.zIndex = '';
+    backdrop.classList.add('hidden');
+    backdrop.style.display = 'none';
+  } else if (aside.getAttribute('data-open') !== '1') {
+    aside.classList.add('hidden');
+    aside.style.display = 'none';
+  }
+});
+document.addEventListener('click', function(e) {
+  if (window.innerWidth < 768 && e.target.closest('#mobile-sidebar a.menu-link')) {
+    toggleMobileSidebar(false);
+  }
+});
+</script>
+
 </body>
 </html>
